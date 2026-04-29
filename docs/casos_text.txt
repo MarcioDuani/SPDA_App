@@ -1,0 +1,2996 @@
+
+--- PÁGINA 1 ---
+ANÁLISE DE RISCO E
+FREQUÊNCIA DE DANOS
+CONFORME A NBR 5419-2:2026
+CASOS PRÁTICOS
+
+--- PÁGINA 2 ---
+EXPEDIENTE EDITORIAL
+Autoria institucional
+Termotécnica Para-raios e Aterramentos
+Direção de Engenharia
+Normando Virgílio Borges Alves
+Elaboração e redação técnica
+Gabriel Luiz Silva Almeida
+Revisão técnica
+Luciana Flávia Silva de Matos e Ricardo Rocha Dias Neves
+Coordenação técnica e editorial
+João Marcos Belisários Dantas e Simone Gonçalves Santos Xavier
+Projeto gráfico e diagramação
+Jonas Davidson dos Santos Ferreira e Lorrayne Cristina Batista Zangirolami
+DIREITOS AUTORAIS E USO DA OBRA
+© 2026 – Termotécnica Para-raios e Aterramentos
+Todos os direitos reservados.
+Esta obra é protegida por direitos autorais. É permitida a reprodução parcial do conteúdo,
+desde que citada a fonte, respeitados os limites previstos na legislação vigente. A
+reprodução integral, a distribuição, a adaptação ou qualquer outra forma de utilização
+comercial deste material, por qualquer meio, sem autorização prévia e por escrito da
+Termotécnica Para-raios e Aterramentos, é proibida.
+Este e-book tem caráter técnico e didático. Não substitui normas técnicas, projetos de
+engenharia ou análises específicas realizadas por profissionais legalmente habilitados.
+O conteúdo apresentado baseia-se na ABNT NBR 5419-2 e em boas práticas de engenharia
+aplicadas à análise de risco em proteção contra descargas atmosféricas. A utilização das
+informações aqui contidas é de responsabilidade exclusiva do usuário.
+Este material foi desenvolvido como apoio à compreensão e aplicação das metodologias
+de análise de risco previstas na ABNT NBR 5419-2, em complemento a ferramentas
+computacionais de cálculo, como o software TELRISK. Não possui caráter normativo.
+2
+
+--- PÁGINA 3 ---
+2 3
+
+--- PÁGINA 4 ---
+SUMÁRIO
+EXPEDIENTE EDITORIAL 2
+DIREITOS AUTORAIS E USO DA OBRA 2
+LISTA DE TABELAS 5
+1. INTRODUÇÃO 7
+2. CASOS 8
+2.1. RESIDÊNCIA 8
+DEFINIÇÃO DAS ZONAS NA RESIDÊNCIA 10
+CÁLCULO DOS PARÂMETROS RELEVANTES 12
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO 13
+1
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F 13
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 14
+1
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 15
+CENÁRIO ALTERNATIVO - CONSTRUÇÃO DE ALVENARIA SIMPLES OU DE MADEIRA 16
+2.2. EDIFÍCIO DE ESCRITÓRIOS 18
+DEFINIÇÃO DAS ZONAS NO EDIFÍCIO DE ESCRITÓRIOS 20
+CÁLCULO DOS PARÂMETROS RELEVANTES 27
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO 28
+1
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F 28
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 29
+1
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 30
+CENÁRIO ALTERNATIVO - LOCALIZAÇÃO EM MUNICÍPIO COM N BAIXO 32
+G
+2.3. HOSPITAL 35
+DADOS RELEVANTES E CARACTERÍSTICAS 35
+DEFINIÇÃO DAS ZONAS EM UM HOSPITAL 37
+CÁLCULO DOS PARÂMETROS RELEVANTES 43
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO 44
+1
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F 44
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 45
+1
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 47
+2.4. EDIFÍCIO RESIDENCIAL MULTIFAMILIAR 48
+DEFINIÇÃO DAS ZONAS NO EDIFÍCIO RESIDENCIAL MULTIFAMILIAR 50
+CÁLCULO DOS PARÂMETROS RELEVANTES 51
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO 53
+1
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F 53
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 54
+1
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO 56
+3. CONCLUSÃO 58
+4. REFERÊNCIAS 59
+4
+
+--- PÁGINA 5 ---
+LISTA DE TABELAS
+TABELA 2.1.1 - RESIDÊNCIA: CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA 8
+TABELA 2.1.2 - RESIDÊNCIA: LINHA ELÉTRICA DE ENERGIA 9
+TABELA 2.1.3 - RESIDÊNCIA: LINHA ELÉTRICA DE SINAL 10
+TABELA 2.1.4 - RESIDÊNCIA:
+FATORES VÁLIDOS PARA A ZONA Z2 (INTERNA À RESIDÊNCIA) 11
+TABELA 2.1.5 - RESIDÊNCIA:
+ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS 12
+TABELA 2.1.6 - RESIDÊNCIA: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSO 12
+TABELA 2.1.7 - RESIDÊNCIA:
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 13
+1
+TABELA 2.1.8 - RESIDÊNCIA:
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA 14
+TABELA 2.1.9 - RESIDÊNCIA:
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 15
+1
+TABELA 2.1.10 - RESIDÊNCIA:
+FREQUÊNCIA DE DANOS F PARA Z2 NA ESTRUTURA PROTEGIDA 16
+TABELA 2.1.11 - RESIDÊNCIA (CENÁRIO ALTERNATIVO):
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 17
+1
+TABELA 2.1.12 - RESIDÊNCIA (CENÁRIO ALTERNATIVO):
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 17
+1
+TABELA 2.2.1 - EDIFÍCIO DE ESCRITÓRIOS:
+CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA 18
+TABELA 2.2.2 - EDIFÍCIO DE ESCRITÓRIOS: LINHA ELÉTRICA DE ENERGIA 19
+TABELA 2.2.3 - EDIFÍCIO DE ESCRITÓRIOS: LINHA ELÉTRICA DE SINAL 19
+TABELA 2.2.4 - EDIFÍCIO DE ESCRITÓRIOS: DISTRIBUIÇÃO DE PESSOAS NAS ZONAS 21
+TABELA 2.2.5 - EDIFÍCIO DE ESCRITÓRIOS:
+FATORES VÁLIDOS PARA A ZONA Z1 (ENTRADA) 22
+TABELA 2.2.6 - EDIFÍCIO DE ESCRITÓRIOS:
+FATORES VÁLIDOS PARA A ZONA Z2 (JARDIM EXTERNO) 23
+TABELA 2.2.7 - EDIFÍCIO DE ESCRITÓRIOS:
+FATORES VÁLIDOS PARA A ZONA Z3 (ARQUIVO) 24
+TABELA 2.2.8 - EDIFÍCIO DE ESCRITÓRIOS:
+FATORES VÁLIDOS PARA A ZONA Z4 (ESCRITÓRIOS) 25
+TABELA 2.2.9 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z5 (CPD) 26
+TABELA 2.2.10 - EDIFÍCIO DE ESCRITÓRIOS:
+ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS 27
+TABELA 2.2.11 - EDIFÍCIO DE ESCRITÓRIOS:
+NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS 27
+TABELA 2.2.12 - EDIFÍCIO DE ESCRITÓRIOS:
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 28
+1
+TABELA 2.2.13 - EDIFÍCIO DE ESCRITÓRIOS:
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA 29
+TABELA 2.2.14 - EDIFÍCIO DE ESCRITÓRIOS:
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 30
+1
+TABELA 2.2.15 - EDIFÍCIO DE ESCRITÓRIOS:
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA PROTEGIDA 31
+TABELA 2.2.16 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 32
+1
+4 5
+
+--- PÁGINA 6 ---
+TABELA 2.2.17 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA 33
+TABELA 2.2.18 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 33
+1
+TABELA 2.2.19 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA PROTEGIDA 34
+TABELA 2.3.1 - HOSPITAL: CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA 36
+TABELA 2.3.2 - HOSPITAL: LINHA ELÉTRICA DE ENERGIA 36
+TABELA 2.3.3 - HOSPITAL:
+DISTRIBUIÇÃO DAS PESSOAS E PERDAS RELEVANTES NAS ZONAS 38
+TABELA 2.3.4 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z1 (EXTERNA AO EDIFÍCIO) 38
+TABELA 2.3.5 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z2 (COBERTURA) 39
+TABELA 2.3.6 - HOSPITAL:
+FATORES VÁLIDOS PARA A ZONA Z3 (BLOCO DE APARTAMENTOS) 40
+TABELA 2.3.7 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z4 (BLOCO CIRÚRGICO) 41
+TABELA 2.3.8 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z5 (UTI) 42
+TABELA 2.3.9 - HOSPITAL:
+ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS 43
+TABELA 2.3.10 - HOSPITAL: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS 43
+TABELA 2.3.11 - HOSPITAL:
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 44
+1
+TABELA 2.3.12 - HOSPITAL:
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA 45
+TABELA 2.3.13 - HOSPITAL:
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 46
+1
+TABELA 2.3.14 - HOSPITAL: FREQUÊNCIA DE DANOS F PARA ESTRUTURA PROTEGIDA 48
+TABELA 2.4.1 - EDIFÍCIO RESIDENCIAL:
+CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA 49
+TABELA 2.4.2 - EDIFÍCIO RESIDENCIAL: LINHA ELÉTRICA DE ENERGIA 49
+TABELA 2.4.3 - EDIFÍCIO RESIDENCIAL: LINHA ELÉTRICA DE SINAL 50
+TABELA 2.4.4 - EDIFÍCIO RESIDENCIAL:
+FATORES VÁLIDOS PARA A ZONA Z2 (INTERNA AO EDIFÍCIO) 51
+TABELA 2.4.5 - EDIFÍCIO RESIDENCIAL:
+ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS 52
+TABELA 2.4.6 - EDIFÍCIO RESIDENCIAL:
+NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS 52
+TABELA 2.4.7 - EDIFÍCIO RESIDENCIAL:
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5) 53
+1
+TABELA 2.4.8 - EDIFÍCIO RESIDENCIAL:
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA 54
+TABELA 2.4.9 - EDIFÍCIO RESIDENCIAL:
+COMPONENTES DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA 55
+1
+TABELA 2.4.10 - EDIFÍCIO RESIDENCIAL:
+FREQUÊNCIA DE DANOS F PARA Z2 NA ESTRUTURA PROTEGIDA 57
+6
+
+--- PÁGINA 7 ---
+1. INTRODUÇÃO
+Neste e-book são apresentados estudos de caso representativos de uma residência, um
+edifício comercial de escritórios, um hospital e um edifício residencial multifamiliar. Este
+material tem como objetivos demonstrar:
+• o procedimento de cálculo do risco, da frequência de danos e a determinação da
+necessidade de proteção;
+• a contribuição dos diferentes componentes de risco e das frequências parciais de danos
+para o risco e a frequência de danos totais;
+• o efeito das diferentes medidas de proteção na redução dos riscos e das frequências de
+danos;
+• o método de seleção entre diferentes soluções de proteção, considerando a eficiência
+de custo.
+Ao longo dos estudos de caso apresentados neste e-book, foram adicionados subscritos P
+e T aos parâmetros existentes para indicar, respectivamente, linhas elétricas de energia e
+de sinal.
+Este e-book foi elaborado a partir de cenários típicos apresentados na IEC 62305-2:2024
+e na ABNT NBR 5419-2:2015, utilizados como referência para a construção dos estudos
+de caso. Esses cenários foram adaptados de modo a refletir a metodologia atualmente
+vigente, conforme estabelecido na ABNT NBR 5419-2:2026, preservando a coerência
+conceitual e os princípios fundamentais da análise de risco e da avaliação da frequência de
+danos.
+Este material utiliza dados hipotéticos em todos os estudos de caso. O objetivo é
+apresentar a análise de risco e a avaliação da frequência de danos com o objetivo de
+ilustrar os princípios estabelecidos na série ABNT NBR 5419 (2026). Não há a pretensão
+de abordar as particularidades das condições específicas existentes em todos os tipos
+de instalações ou sistemas. Cada avaliação deve ser conduzida de forma individualizada,
+seguindo os procedimentos indicados na Figura 1 da ABNT NBR 5419-2:2026 para a análise
+de risco e na Figura 2 da mesma norma para a avaliação da frequência de danos e a seleção
+das medidas de proteção eventualmente necessárias.
+Este e-book constitui material de apoio para a compreensão da metodologia descrita na
+norma técnica ABNT NBR 5419-2:2026. Para o entendimento completo do seu conteúdo,
+recomenda-se a consulta ao texto normativo sempre que necessário. O responsável técnico
+(RT) assume integralmente as decisões adotadas e as consequências destas quanto à
+eficácia da proteção e à segurança das pessoas, dos serviços e dos patrimônios envolvidos.
+6 7
+
+--- PÁGINA 8 ---
+2. CASOS
+2.1. RESIDÊNCIA
+A residência não possui proteção existente contra descargas atmosféricas. Trata-se de
+uma casa de campo, localizada em terreno plano, sem a presença de estruturas vizinhas. A
+densidade de descargas atmosféricas ao solo é determinada com base no município onde a
+estrutura está situada. A residência é permanentemente ocupada e assume-se que não há
+presença de pessoas fora da edificação durante a ocorrência de tempestades.
+A alimentação é por uma linha elétrica de energia enterrada em baixa tensão e por
+uma linha elétrica de sinal aérea, não havendo partes condutivas externas conectadas à
+estrutura.
+Os dados da residência e de seu entorno são apresentados na Tabela 2.1.1. Os dados
+relativos às linhas elétricas e aos sistemas internos a elas conectados são apresentados na
+Tabela 2.1.2, para a linha elétrica de energia, e na Tabela 2.1.3, para a linha elétrica de sinal.
+A última coluna dessas tabelas indica as referências utilizadas para a determinação dos
+valores adotados. Nos casos em que não há justificativa ou referência a itens específicos,
+os valores foram selecionados de forma hipotética, exclusivamente para fins deste
+exemplo.
+TABELA 2.1.1 - RESIDÊNCIA: CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Densidade
+de descargas
+Acauã / PI N 4 Tabela F.1
+atmosféricas G
+(raios / km² / ano)
+Dimensões da
+- L, W, H 15, 20, 6 -
+estrutura (m)
+Fator de localização
+Estrutura isolada C 1 Tabela A.1
+da estrutura D
+Robusta: estrutura
+Tipo da construção metálica ou concreto r 1 Tabela C.7
+S
+armado
+SPDA Nenhum P 1 Tabela B.2
+B
+DPS Nenhum P 1 Tabela B.7
+EB
+Blindagem em forma
+Nenhuma K 1 Equação (B.5)
+de malha S1
+8
+
+--- PÁGINA 9 ---
+TABELA 2.1.2 - RESIDÊNCIA: LINHA ELÉTRICA DE ENERGIA
+Referência
+Parâmetro de
+Comentário Símbolo Valor
+entrada (conforme ABNT NBR
+5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Enterrada C 0,5 Tabela A.2
+I
+Fator tipo de linha Linha BT C 1 Tabela A.3
+T
+Fator ambiental Rural C 1 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização
+da estrutura Nenhum C - Tabela A.1
+DJ
+adjacente
+Tensão suportável
+dos sistemas internos - U 2,5 -
+W
+(kV)
+K 0,4 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,3 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.4.1 da ABNT NBR
+L L
+5419-2)
+8 9
+
+--- PÁGINA 10 ---
+TABELA 2.1.3 - RESIDÊNCIA: LINHA ELÉTRICA DE SINAL
+Referência
+Parâmetro de entrada Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Aérea C 1 Tabela A.2
+I
+Fator tipo de linha Linha de sinais C 1 Tabela A.3
+T
+Fator ambiental Rural C 1 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização da
+Nenhum C - Tabela A.1
+estrutura adjacente DJ
+Tensão suportável dos
+- U 1,5 -
+sistemas internos (kV) W
+K 0,67 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,5 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.5.1 da ABNT NBR
+L L
+5419-2)
+DEFINIÇÃO DAS ZONAS NA RESIDÊNCIA
+As seguintes zonas foram definidas:
+A. Z1, área externa à residência;
+B. Z2, área interna à residência.
+Para a zona Z1, assume-se que não há presença de pessoas na área externa da residência,
+portanto o risco de choque em pessoas, R , é igual a zero. Dessa forma, a zona Z1 pode ser
+A
+desconsiderada na análise. Essa hipótese é válida exclusivamente para este cenário e não
+deve ser generalizada para áreas externas com circulação eventual.
+No interior da residência, é definida apenas a zona Z2, considerando que:
+• ambos os sistemas internos, energia e sinal, se estendem por toda a residência;
+• não existe blindagem espacial;
+10
+
+--- PÁGINA 11 ---
+• a estrutura é considerada como um compartimento único à prova de fogo;
+• as perdas são assumidas como constantes em toda a residência e correspondem aos
+valores médios típicos apresentados na Tabela C.1 da ABNT NBR 5419-2.
+Os parâmetros definidos para as zonas estão apresentados na Tabela 2.1.4.
+TABELA 2.1.4 - RESIDÊNCIA: FATORES VÁLIDOS PARA A ZONA Z2 (INTERNA À RESIDÊNCIA)
+Referência
+Parâmetro Comentário Símbolo Valor (conforme ABNT
+NBR 5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Baixo r 10-3 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Não blindada
+Energia Fiação
+(evitando laços K 0,2 Tabela B.5
+Interna S3P
+médios)
+Energia DPS
+Nenhuma P 1 Tabela B.3
+coordenados SPD
+Não blindada
+Sinal Fiação Interna (grandes laços > 10 K 1 Tabela B.5
+S3T
+m²)
+Sinal
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo
+Nenhum h 1 Tabela C.6
+especial z
+D1: tensão de toque
+L 10-2 Tabela C.2
+e passo T
+L1: perda de vida
+D2: danos físicos L 10-1 Tabela C.2
+humana F
+D3: falhas de
+L - Tabela C.2
+sistemas internos O
+Fator para pessoas n/n x t/8760=
+z t z - 1 Tabela C.1
+na zona 5/5 x 8760/8760
+L 10-7 Equação (C.1)
+A
+L 10-7 Equação (C.2)
+Parâmetros U
+-
+resultantes
+L 10-4 Equação (C.3)
+B
+L 10-4 Equação (C.3)
+V
+10 11
+
+--- PÁGINA 12 ---
+CÁLCULO DOS PARÂMETROS RELEVANTES
+Cálculos são apresentados na Tabela 2.1.5 para a área de exposição equivalente e na
+Tabela 2.1.6 para o número esperado de eventos perigosos.
+TABELA 2.1.5 - RESIDÊNCIA: ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS
+Resultado Referência
+Símbolo
+m² Equação da ABNT NBR 5419-2
+A 2,58 x 103 (A.2)
+D
+Estrutura
+A 8,20 x 105 (A.6)
+M
+A 4,00 x 104 (A.8)
+L/P
+Linha de energia A 4,00 x 106 (A.10)
+I/P
+A 0 (A.2)
+DJ/P
+A 4,00 x 104 (A.8)
+L/T
+Linha de sinal A 4,00 x 106 (A.10)
+I/T
+A 0 (A.2)
+DJ/T
+TABELA 2.1.6 - RESIDÊNCIA: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS
+Referência
+Resultado
+Símbolo
+1/ano
+Equação da ABNT NBR 5419-2
+N 1,03 x 10-2 (A.3)
+D
+Estrutura
+N 3,28 (A.5)
+M
+N 8,00 x 10-2 (A.7)
+L/P
+Linha de energia N 8,00 (A.9)
+I/P
+N 0 (A.4)
+DJ/P
+N 1,60 x 10-1 (A.7)
+L/T
+Linha de sinal N 16,00 (A.9)
+I/T
+N 0 (A.4)
+DJ/T
+12
+
+--- PÁGINA 13 ---
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO
+1
+O risco R pode ser expresso, de acordo com a Equação (1) da ABNT NBR 5419-2.
+1
+Os componentes de risco devem ser avaliados conforme a Tabela 6 da ABNT NBR 5419-
+2. Os componentes considerados e a avaliação do risco total são apresentados na Tabela
+2.1.7.
+TABELA 2.1.7 - RESIDÊNCIA: RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+1
+Tipo de danos Símbolo Z1 Z2 Estrutura
+D1 R - ≈0 ≈0
+A
+Ferimentos devido a
+choque R = R + R - 0,002 0,002
+U U/P U/T
+R - 0,103 0,103
+D2 B
+Danos físicos
+R = R + R - 2,40 2,40
+V V/P V/T
+R - 2,51 R = 2,51
+1 1
+R > R: proteção contra descargas
+R (risco tolerável) 1 T R = 1
+T atmosféricas é requerida T
+Avaliação Risco não aceitável
+Como o valor obtido R = 2,51 X 10-5 é superior ao valor do risco tolerável R =10-5, conclui-se
+1 T
+que a proteção contra descargas atmosféricas é requerida para a estrutura.
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F
+A frequência de danos F pode ser calculada de acordo com a Equação (14) da ABNT NBR
+5419-2. As frequências parciais de danos devem ser analisadas individualmente quando se
+fizer necessária a definição de medidas de proteção.
+Neste estudo de caso, considera-se que a residência não constitui um sistema crítico.
+Conforme definição da ABNT NBR 5419-2, um sistema não crítico é aquele cuja falha não
+afetaria uma comunidade, como cidade, região ou bairro. Dessa forma, estabelece-se a
+frequência de danos tolerável como F = 1 falha/ano para todas as zonas de estudo nas
+T
+quais a frequência de danos é relevante.
+A frequência de danos F e as respectivas frequências parciais são apresentadas na Tabela
+2.1.8.
+12 13
+
+--- PÁGINA 14 ---
+TABELA 2.1.8 - RESIDÊNCIA: FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA
+Símbolo Z1 Z2
+F - -
+B
+F - 1,03 x 10-2
+C
+F - 1,47
+M
+F - 2,40 x 10-1
+V
+F - 2,40 x 10-1
+W
+F - 1,04 x 101
+Z
+F - 1,24 x 101
+F
+T Não aplicável 1
+(Frequência tolerável)
+Avaliação Não aplicável Valor não aceitável
+Observa-se que a frequência de danos F é superior à frequência tolerável F em todas
+T
+as zonas de estudo nas quais a avaliação é relevante. Dessa forma, torna-se necessária a
+adoção de medidas de proteção para adequação dessa condição.
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO
+1
+De acordo com a Tabela 2.1.7, as principais contribuições para o valor do risco são dadas
+por:
+A . componente R , associada a descargas atmosféricas nas linhas, de 96%;
+V
+B. componente R , associada a descargas atmosféricas na estrutura, de 4%.
+B
+Tal comportamento é típico de edificações pequenas, isoladas e sem DPS.
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R e R , conforme indica a Tabela 3 da ABNT NBR 5419-
+V B
+2:2026. Medidas adequadas incluem:
+Caso A: a instalação de DPS Classe I de NP III-IV na entrada das linhas (ligação equipotencial
+para descargas atmosféricas), de modo a proteger as linhas de energia e de sinal da
+residência. De acordo com a Tabela B.7 da ABNT NBR 5419-2, essa medida reduz o valor de
+P , devido à presença de DPS nas linhas conectadas, de 1 para 0,05, reduzindo também os
+EB
+valores de P e P pelo mesmo fator.
+U V
+14
+
+--- PÁGINA 15 ---
+Caso B: a instalação de um SPDA de NP IV, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,2 e
+B
+o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo, por
+EB
+consequência, os valores de P e P pelo mesmo fator.
+U V
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para os
+componentes de risco, conforme apresentados na Tabela 2.1.9.
+TABELA 2.1.9 - RESIDÊNCIA: COMPONENTES DE RISCO
+RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado Caso A) Resultado Caso B)
+Tipo de danos Símbolo
+x 10-5 x 10-5
+R ≈0 ≈0
+D1 A
+Ferimentos devido a
+choque R = R + R ≈0 ≈0
+U U/P U/T
+R 0,103 0,021
+D2 B
+Danos físicos
+R 0,120 0,120
+V
+R 0,223 0,141
+1
+R (risco tolerável) 1 1
+T
+Avaliação Risco aceitável Risco aceitável
+A escolha da solução é atribuição do responsável técnico (RT) e deve ser definida com base
+em critérios técnicos e econômicos.
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS
+MEDIDAS DE PROTEÇÃO
+De acordo com a Tabela 2.1.8, as principais contribuições para o valor da frequência de
+danos são dadas por:
+A. frequência parcial F , associada a descargas atmosféricas próximas das linhas, de 82%;
+Z
+B. frequência parcial F , associada a descargas atmosféricas próximas da estrutura, de
+M
+14%.
+C. frequências parciais F e F , associadas a descargas atmosféricas nas linhas, de 1,9%
+V W
+cada.
+D. frequência parcial F , associada a descargas atmosféricas na estrutura, de 0,08%;
+C
+A adoção das medidas de proteção elencadas nos Casos A e B, por si só, já reduzem a
+frequência de danos, como pode ser verificado na Tabela 2.1.10. No entanto, não são
+suficientes para atingir valores inferiores à frequência tolerável F . Portanto, medidas de
+T
+proteção adicionais são necessárias.
+Para reduzir a frequência de danos F a um valor tolerável, devem ser consideradas
+medidas de proteção que influenciam principalmente os componentes F , F e F . Medidas
+M Z c
+adequadas incluem:
+14 15
+
+--- PÁGINA 16 ---
+Caso C: a instalação de DPS Classe I de NP III-IV na entrada das linhas (ligação equipotencial
+para descargas atmosféricas), de modo a proteger as linhas de energia e de sinal da
+residência. De acordo com a Tabela B.7 da ABNT NBR 5419-2, essa medida reduz o valor de
+P , devido à presença de DPS nas linhas conectadas, de 1 para 0,05, reduzindo também os
+EB
+valores de P e P pelo mesmo fator. Adicionalmente, a instalação de sistema coordenado
+U V
+de DPS nas linhas de energia e de sinal (DPS Classe II), essa medida reduz o valor de P de
+SPD
+1 para 0,05.
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para as
+frequências de danos, conforme apresentados na Tabela 2.1.10.
+TABELA 2.1.10 - RESIDÊNCIA: FREQUÊNCIA DE DANOS F PARA Z2 NA ESTRUTURA PROTEGIDA
+Símbolo Caso A Caso B Caso C
+F - - -
+B
+F 1,03 x 10-2 1,03 x 10-2 1,01 x 10-3
+C
+F 1,47 1,47 7,40 x 10-2
+M
+F 1,20 x 10-2 1,20 x 10-2 1,20 x 10-2
+V
+F 2,40 x 10-1 2,40 x 10-1 1,20 x 10-2
+W
+F 1,04 x 101 1,04 x 101 5,20 x 10-1
+Z
+F 1,21 x 101 1,21 x 101 6,19 x 10-1
+F
+T 1 1 1
+(Frequência tolerável)
+Avaliação Valor não aceitável Valor não aceitável Valor aceitável
+Observa-se que as medidas de proteção adotadas nos Casos A e B foram insuficientes para
+que a frequência de danos F atingisse um valor inferior ao tolerável F . Nessas condições,
+T
+tornou-se necessário definir medidas adicionais de proteção, conforme descritas no Caso
+C, as quais se mostraram eficazes para que a frequência de danos F fosse reduzida a um
+valor inferior ao tolerável F . A escolha da solução é atribuição do responsável técnico (RT)
+T
+e deve ser definida com base em critérios técnicos e econômicos.
+CENÁRIO ALTERNATIVO - CONSTRUÇÃO DE ALVENARIA
+SIMPLES OU DE MADEIRA
+A seguir, é apresentado de forma resumida um cenário alternativo, no qual a estrutura
+da residência (casa de campo) deixa de ser classificada como “robusta” e passa a ser
+considerada “simples”. Nesse cenário hipotético, considera-se uma edificação em madeira
+ou em alvenaria simples. Todos os valores relativos às características da estrutura e das
+linhas são mantidos, com exceção do fator r . Para esse cenário alternativo, adota-se r = 2,
+S S
+conforme Tabela C.7 da norma ABNT NBR 5419-2.
+Os cálculos do cenário alternativo foram realizados com base nos mesmos critérios
+adotados no cenário padrão. O risco calculado para a estrutura não protegida é
+apresentado na Tabela 2.1.11.
+16
+
+--- PÁGINA 17 ---
+TABELA 2.1.11 - RESIDÊNCIA (CENÁRIO ALTERNATIVO): RISCO R
+1
+PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+Tipo de danos Símbolo Z1 Z2 Estrutura
+D1 R - ≈0 ≈0
+A
+Ferimentos devido a
+choque R = R + R - 0,005 0,005
+U U/P U/T
+R - 0,206 0,206
+D2 B
+Danos físicos
+R = R + R - 4,80 4,80
+V V/P V/T
+R - 5,01 R = 5,01
+1 1
+R > R: proteção contra descargas
+R (risco tolerável) 1 T R = 1
+T atmosféricas é requerida T
+Avaliação Risco não aceitável
+De acordo com a Tabela 2.1.11, as principais contribuições para o valor do risco são dadas
+por:
+A. componente R , associada a descargas atmosféricas nas linhas, de 96%;
+V
+B. componente R , associada a descargas atmosféricas na estrutura, de 4%.
+B
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R e R , conforme indica a Tabela 3 da ABNT NBR 5419-
+V B
+2:2026. Foram considerados os mesmos casos adotados no cenário padrão. Os resultados
+obtidos estão apresentados na Tabela 2.1.12.
+TABELA 2.1.12 - RESIDÊNCIA (CENÁRIO ALTERNATIVO): COMPONENTES DE
+RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado Caso A)
+Resultado Caso B)
+Tipo de danos Símbolo
+x 10-5
+x 10-5
+R ≈0 ≈0
+D1 A
+Ferimentos devido a
+choque R = R + R ≈0 ≈0
+U U/P U/T
+R 0,206 0,041
+D2 B
+Danos físicos
+R 0,240 0,240
+V
+R 0,447 0,282
+1
+R (risco tolerável) 1 1
+T
+Avaliação Risco aceitável Risco aceitável
+16 17
+
+--- PÁGINA 18 ---
+Para este caso, as mesmas medidas de proteção adotadas no cenário padrão
+mostraram-se adequadas também para o cenário alternativo, não sendo identificado
+subdimensionamento ou superdimensionamento da proteção. Entretanto, observa-se que,
+em construções classificadas como “simples”, o risco total tende a ser mais elevado do que
+aquele verificado em construções classificadas como “robustas”, o que pode resultar em
+necessidades distintas de medidas de proteção.
+A classificação da estrutura como “simples” apresentou maior influência na análise de
+risco. Já os resultados da avaliação da frequência de danos, no cenário alternativo, foram
+similares aos verificados no cenário padrão.
+2.2. EDIFÍCIO DE ESCRITÓRIOS
+Neste segundo estudo de caso é analisado um edifício de escritórios que abriga áreas
+administrativas, um arquivo e um centro de processamento de dados (CPD).
+O edifício está localizado em terreno plano, sem a presença de estruturas vizinhas. A
+densidade de descargas atmosféricas ao solo é determinada com base no município
+onde a estrutura está situada. As características da estrutura e do meio ambiente são
+apresentadas na Tabela 2.2.1.
+Considera-se que o edifício é alimentado por linhas elétricas de energia e de sinal, cujos
+dados são apresentados, respectivamente, na Tabela 2.2.2 e na Tabela 2.2.3.
+TABELA 2.2.1 - EDIFÍCIO DE ESCRITÓRIOS: CARACTERÍSTICAS
+AMBIENTAIS E GLOBAIS DA ESTRUTURA
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT
+NBR 5419-2)
+Densidade
+de descargas
+São Paulo / SP N 22 Tabela F.1
+atmosféricas G
+(raios / km² / ano)
+Dimensões da
+- L, W, H 20, 40, 25 -
+estrutura (m)
+Fator de localização
+Estrutura isolada C 1 Tabela A.1
+da estrutura D
+Robusta: estrutura
+Tipo da construção metálica ou concreto r 1 Tabela C.7
+S
+armado
+SPDA Nenhum P 1 Tabela B.2
+B
+DPS Nenhuma P 1 Tabela B.7
+EB
+Blindagem em forma
+Nenhuma K 1 Equação (B.5)
+de malha S1
+18
+
+--- PÁGINA 19 ---
+TABELA 2.2.2 - EDIFÍCIO DE ESCRITÓRIOS: LINHA ELÉTRICA DE ENERGIA
+Referência
+Parâmetro de
+Comentário Símbolo Valor
+entrada (conforme ABNT
+NBR 5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Aérea C 1 Tabela A.2
+I
+Fator tipo de linha Linha BT C 1 Tabela A.3
+T
+Fator ambiental Urbano C 0,1 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização
+da estrutura Nenhum C - Tabela A.1
+DJ
+adjacente
+Tensão suportável
+dos sistemas internos - U 2,5 -
+W
+(kV)
+K 0,4 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,3 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.4.1 da ABNT
+L L
+NBR 5419-2)
+TABELA 2.2.3 - EDIFÍCIO DE ESCRITÓRIOS: LINHA ELÉTRICA DE SINAL
+Referência
+Parâmetro de
+Comentário Símbolo Valor
+entrada (conforme ABNT
+NBR 5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Enterrada C 0,5 Tabela A.2
+I
+Fator tipo de linha Linha de sinais C 1 Tabela A.3
+T
+Fator ambiental Urbano C 0,1 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização
+da estrutura Nenhum C - Tabela A.1
+DJ
+adjacente
+18 19
+
+--- PÁGINA 20 ---
+Tensão suportável dos
+- U 1,5 -
+sistemas internos (kV) W
+K 0,67 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,5 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.5.1 da ABNT NBR
+L L
+5419-2)
+DEFINIÇÃO DAS ZONAS NO EDIFÍCIO DE ESCRITÓRIOS
+As seguintes zonas foram definidas considerando a ocupação, os sistemas existentes e a
+compartimentação interna da edificação:
+A. Z1, entrada (área externa à edificação);
+B. Z2, jardim externo;
+C. Z3, arquivo;
+D. Z4, escritórios;
+E. Z5, centro de processamento de dados (CPD).
+Levando em consideração que:
+• o tipo de superfície é distinto na entrada da área externa, no jardim externo e no
+interior da estrutura;
+• a estrutura é dividida em dois compartimentos separados à prova de fogo, sendo o
+primeiro o arquivo, zona Z3, e o segundo composto pelos escritórios e pelo centro de
+processamento de dados, zonas Z4 e Z5;
+• em todas as zonas internas, Z3, Z4 e Z5, existem sistemas internos conectados tanto à
+linha de energia quanto à linha de sinal;
+• não existe blindagem espacial.
+Nas diferentes zonas internas e externas do edifício de escritórios, considera-se um
+número total de 200 pessoas.
+O número de pessoas associado a cada zona é distinto. A distribuição dentro de cada zona
+individual é apresentada na Tabela 2.2.4. Esses valores serão utilizados posteriormente
+para subdividir os valores de perda total em frações correspondentes a cada zona.
+20
+
+--- PÁGINA 21 ---
+TABELA 2.2.4 - EDIFÍCIO DE ESCRITÓRIOS: DISTRIBUIÇÃO DE PESSOAS NAS ZONAS
+Zona Número de pessoas Tempo da presença (h/a)
+Z1 (entrada) 4 175
+Z2 (jardim externo) 2 18
+Z3 (arquivo) 20 440
+Z4 (escritórios) 160 2630
+Z5 (CPD) 14 2200
+Total n = 200 -
+t
+O risco R é relevante e deve ser considerado em todas as zonas Z1 a Z5. Com base na
+1
+avaliação realizada pelo projetista de SPDA, os valores médios típicos da quantidade
+relativa de perdas por ano, relevantes ao risco R , conforme a Tabela C.1, para a estrutura
+1
+completa, são os seguintes:
+• L = 10-², para todas as situações;
+T
+• L = 0,02, para estrutura classificada como “edifício comercial”.
+F
+Os riscos de incêndio foram atribuídos conforme as cargas de incêndio verificadas na
+Instrução Técnica do Corpo de Bombeiros comparadas às faixas estabelecidas na Seção C.3
+da ABNT NBR 5419-2.
+Os riscos R e R foram considerados irrelevantes para o edifício de escritórios.
+3 4
+A frequência de danos F é considerada relevante nas zonas Z3 a Z5.
+Os valores globais foram reduzidos para cada zona em função do número de pessoas em
+perigo na respectiva zona individual, em relação ao número total de pessoas consideradas.
+As características resultantes das zonas Z1 a Z5 são apresentadas nas Tabelas 2.2.5 a 2.2.9.
+20 21
+
+--- PÁGINA 22 ---
+TABELA 2.2.5 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z1 (ENTRADA)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Mármore r 10-3 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Não se aplica P - Tabela B.6
+choque (linha) TU
+Risco de incêndio Nenhum r 0 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia Fiação
+Não se aplica K - Tabela B.5
+Interna S3P
+Energia DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Sinal Fiação Interna Não se aplica K - Tabela B.5
+S3T
+Sinal DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Tipo de perigo
+Nenhum h 1 Tabela C.6
+especial z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,02 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n xt/8760=
+Fator para pessoas na z t z
+- 4 x 10-4 Tabela C.1
+zona
+4/200 x 175/8760
+L 4 x 10-9 Equação (C.1)
+A
+L 4 x 10-9 Equação (C.2)
+U
+- Parâmetros resultantes
+L 0 Equação (C.3)
+B
+L 0 Equação (C.3)
+V
+22
+
+--- PÁGINA 23 ---
+TABELA 2.2.6 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z2 (JARDIM EXTERNO)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Grama r 10-2 Tabela C.3
+t
+Proteção contra
+Cerca P 0 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Não se aplica P - Tabela B.6
+choque (linha) TU
+Risco de incêndio Nenhum r 0 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia
+Não se aplica K - Tabela B.5
+S3P
+Fiação Interna
+Energia
+Não se aplica P - Tabela B.3
+SPD
+DPS coordenados
+Sinal
+Não se aplica K - Tabela B.5
+S3T
+Fiação Interna
+Sinal
+Não se aplica P - Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo Dificuldade de
+h 5 Tabela C.6
+especial evacuação z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,02 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n xt/8760=
+Fator para pessoas na z t z
+- 2 x 10-5 Tabela C.1
+zona
+2/200 x 18/8760
+L 2,05 x 10-9 Equação (C.1)
+A
+L 2,05 x 10-9 Equação (C.2)
+U
+- Parâmetros resultantes
+L 0 Equação (C.3)
+B
+L 0 Equação (C.3)
+V
+22 23
+
+--- PÁGINA 24 ---
+TABELA 2.2.7 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z3 (ARQUIVO)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Alto r 0,1 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia
+Não blindada (evitando
+K 0,2 Tabela B.5
+laços médios) S3P
+Fiação Interna
+Energia
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Sinal
+Não blindada (grandes
+K 1 Tabela B.5
+laços > 10 m²) S3T
+Fiação Interna
+Sinal
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo
+Baixo nível de pânico h 2 Tabela C.6
+especial z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,02 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n xt/8760=
+Fator para z t z
+- 5 x 10-3 Tabela C.1
+pessoas na zona
+20/200 x 440/8760
+L 5,02 x 10-10 Equação (C.1)
+A
+L 5,02 x 10-10 Equação (C.2)
+U
+- Parâmetros resultantes
+L 2,01 x 10-5 Equação (C.3)
+B
+L 2,01 x 10-5 Equação (C.3)
+V
+24
+
+--- PÁGINA 25 ---
+TABELA 2.2.8 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z4 (ESCRITÓRIOS)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Normal r 0,01 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia
+Não blindada (evitando
+K 0,2 Tabela B.5
+laços médios) S3P
+Fiação Interna
+Energia
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Não blindada (grandes
+Sinal Fiação Interna K 1 Tabela B.5
+laços > 10 m²) S3T
+Sinal
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo
+Nível médio de pânico h 5 Tabela C.6
+especial z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,02 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n xt/8760=
+Fator para pessoas na z t z
+- 0,24 Tabela C.1
+zona
+160/200 x 2630/8760
+L 2,40 x 10-8 Equação (C.1)
+A
+L 2,40 x 10-8 Equação (C.2)
+U
+- Parâmetros resultantes
+L 2,40 x 10-4 Equação (C.3)
+B
+L 2,40 x 10-4 Equação (C.3)
+V
+24 25
+
+--- PÁGINA 26 ---
+TABELA 2.2.9 - EDIFÍCIO DE ESCRITÓRIOS: FATORES VÁLIDOS PARA A ZONA Z5 (CPD)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Normal r 0,01 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia Fiação Não blindada (evitando
+K 0,2 Tabela B.5
+Interna laços médios) S3P
+Energia DPS
+Nenhuma P 1 Tabela B.3
+coordenados SPD
+Não blindada (grandes
+Sinal Fiação Interna K 1 Tabela B.5
+laços > 10 m²) S3T
+Sinal
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo
+Baixo nível de pânico h 2 Tabela C.6
+especial z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,02 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n xt/8760=
+Fator para pessoas na z t z
+- 0,02 Tabela C.1
+zona
+14/200 x 2200/8760
+L 1,76 x 10-9 Equação (C.1)
+A
+L 1,76 x 10-9 Equação (C.2)
+U
+- Parâmetros resultantes
+L 7,03 x 10-6 Equação (C.3)
+B
+L 7,03 x 10-6 Equação (C.3)
+V
+26
+
+--- PÁGINA 27 ---
+CÁLCULO DOS PARÂMETROS RELEVANTES
+Cálculos são apresentados na Tabela 2.2.10 para a área de exposição equivalente e na
+Tabela 2.2.11 para o número esperado de eventos perigosos.
+TABELA 2.2.10 - EDIFÍCIO DE ESCRITÓRIOS: ÁREAS DE
+EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS
+Referência
+Símbolo Resultado m²
+Equação da ABNT NBR 5419-2
+A 2,75 x 104 (A.2)
+D
+Estrutura
+A 8,45 x 105 (A.6)
+M
+A 4,00 x 104 (A.8)
+L/P
+Linha de energia A 4,00 x 106 (A.10)
+I/P
+A 0 (A.2)
+DJ/P
+A 4,00 x 104 (A.8)
+L/T
+Linha de sinal A 4,00 x 106 (A.10)
+I/T
+A 0 (A.2)
+DJ/T
+TABELA 2.2.11 - EDIFÍCIO DE ESCRITÓRIOS: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS
+Referência
+Resultado
+Símbolo
+1/ano
+Equação da ABNT NBR 5419-2
+N 6,04 x 10-1 (A.3)
+D
+Estrutura
+N 1,86 x 101 (A.5)
+M
+N 8,80 x 10-2 (A.7)
+L/P
+Linha de energia N 8,80 (A.9)
+I/P
+N 0 (A.4)
+DJ/P
+N 4,40 x 10-2 (A.7)
+L/T
+Linha de sinal N 4,40 (A.9)
+I/T
+N 0 (A.4)
+DJ/T
+26 27
+
+--- PÁGINA 28 ---
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO
+1
+O risco R pode ser expresso, de acordo com a Equação (1) da ABNT NBR 5419-2.
+1
+Os componentes de risco devem ser avaliados conforme a Tabela 6 da ABNT NBR 5419-
+2. Os componentes considerados e a avaliação do risco total são apresentados na Tabela
+2.2.12.
+TABELA 2.2.12 - EDIFÍCIO DE ESCRITÓRIOS: RISCO R
+1
+PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+Tipo de
+Símbolo Z1 Z2 Z3 Z4 Z5 Estrutura
+danos
+R ≈0 - ≈0 0,001 ≈0 0,002
+D1 A
+Ferimentos
+R =
+devido a U
+≈0 ≈0 ≈0 ≈0 ≈0 ≈0
+choque
+R +R
+U/P U/T
+R - - 1,21 14,5 0,425 16,2
+B
+D2
+R =
+Danos físicos V
+- - 0,265 3,17 0,093 3,53
+R +R
+V/P V/T
+R ≈0 ≈0 1,48 17,7 0,518 R= 19,7
+1 1
+R (risco tolerável) R > R: proteção contra descargas atmosféricas é requerida R = 1
+T 1 T T
+Avaliação Risco não aceitável
+Como R =19,7 X 10-5 é superior ao valor do risco tolerável R =10-5, conclui-se que a proteção
+1 T
+contra descargas atmosféricas é requerida para a estrutura.
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F
+A frequência de danos F pode ser calculada de acordo com a Equação (14) da ABNT NBR
+5419-2. As frequências parciais de danos devem ser analisadas individualmente quando se
+fizer necessária a definição de medidas de proteção.
+Neste estudo de caso, considera-se que o edifício abriga áreas administrativas, um arquivo
+e um centro de processamento de dados (CPD) de uso administrativo, o qual não apresenta
+características de um data center de missão crítica. Conforme definição da ABNT NBR
+5419-2, um sistema não crítico é aquele cuja falha não afetaria uma comunidade, como
+cidade, região ou bairro. Dessa forma, estabelece-se a frequência de danos tolerável como
+F = 1 falha/ano para todas as zonas de estudo nas quais a frequência de danos é relevante,
+T
+Z3, Z4 e Z5.
+A frequência de danos F e as respectivas frequências parciais são apresentadas na Tabela
+2.2.13.
+28
+
+--- PÁGINA 29 ---
+TABELA 2.2.13 - EDIFÍCIO DE ESCRITÓRIOS: FREQUÊNCIA
+DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+F - - 0 0 0
+B
+F - - 0,604 0,604 0,604
+C
+F - - 8,33 8,33 8,33
+M
+F - - 0,132 0,132 0,132
+V
+F - - 0,132 0,132 0,132
+W
+F - - 4,84 4,84 4,84
+Z
+F - - 14,0 14,0 14,0
+F
+T
+(Frequência Não aplicável Não aplicável 1 1 1
+tolerável)
+Valor não Valor não Valor não
+Avaliação Não aplicável Não aplicável
+aceitável aceitável aceitável
+Observa-se que a frequência de danos F é superior à frequência tolerável F em todas
+T
+as zonas de estudo nas quais a avaliação é relevante. Dessa forma, torna-se necessária a
+adoção de medidas de proteção para adequação dessa condição.
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO
+1
+De acordo com a Tabela 2.2.12, as principais contribuições para o valor do risco são dadas
+por:
+A. componente R , associada a descargas atmosféricas na estrutura, de 82%.
+B
+B. componente R , associada a descargas atmosféricas nas linhas, de 18%;
+V
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R e R , conforme indica a Tabela 3 da ABNT NBR 5419-
+V B
+2:2026. Medidas adequadas incluem:
+• Caso A: a instalação de um SPDA de NP IV, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,2 e
+B
+o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo, por
+EB
+consequência, os valores de P e P pelo mesmo fator.
+U V
+• Caso B: a instalação de um SPDA de NP III, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,1 e
+B
+o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo, por
+EB
+consequência, os valores de P e P pelo mesmo fator.
+U V
+28 29
+
+--- PÁGINA 30 ---
+Caso C: a instalação de um SPDA de NP III, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,1
+B
+e o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo,
+EB
+por consequência, os valores de P e P pelo mesmo fator. A instalação de extintores de
+U V
+incêndio nas zonas Z3, Z4 e Z5 reduzindo r de 1 para 0,5 nessas zonas.
+p
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para os
+componentes de risco, conforme apresentados na Tabela 2.2.14.
+TABELA 2.2.14 - EDIFÍCIO DE ESCRITÓRIOS: COMPONENTES DE RISCO
+RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado Caso A) Resultado Caso B) Resultado Caso C)
+Tipo de danos Símbolo
+x 10-5 x 10-5 x 10-5
+R ≈0 ≈0 ≈0
+D1 A
+Ferimentos devido a
+choque R = R + R ≈0 ≈0 ≈0
+U U/P U/T
+R 3,23 1,62 0,404
+D2 B
+Danos físicos
+R 0,176 0,176 0,035
+V
+R 3,41 1,79 0,439
+1
+R (risco tolerável) 1 1 1
+T
+Avaliação Risco não aceitável Risco não aceitável Risco aceitável
+Observa-se que as medidas de proteção adotadas nos Casos A e B foram insuficientes
+para que o risco R atingisse um valor inferior ao risco tolerável R . Nessas condições,
+1 T
+tornou-se necessário definir medidas adicionais de proteção, conforme descritas no Caso
+C, as quais se mostraram eficazes para que o risco R fosse reduzido a um valor inferior ao
+1
+risco tolerável R . A escolha da solução é atribuição do responsável técnico (RT) e deve ser
+T
+definida com base em critérios técnicos e econômicos.
+FREQUÊNCIA DE DANOS F - SELEÇÃO
+DAS MEDIDAS DE PROTEÇÃO
+De acordo com a Tabela 2.2.13, as principais contribuições para o valor da frequência de
+danos são dadas por:
+A. frequência parcial F , associada a descargas atmosféricas próximas da estrutura, de
+M
+59%.
+30
+
+--- PÁGINA 31 ---
+B. frequência parcial F , associada a descargas atmosféricas próximas das linhas, de 34%;
+Z
+C. frequência parcial F , associada a descargas atmosféricas na estrutura, de 4%;
+C
+D. frequências parciais F e F , associadas a descargas atmosféricas nas linhas, de 0,94%
+V W
+cada.
+A adoção das medidas de proteção elencadas nos Casos A, B e C, por si só, já reduzem
+a frequência de danos. No entanto, não são suficientes para atingir valores inferiores à
+frequência tolerável F . Portanto, medidas de proteção adicionais são necessárias.
+T
+Para reduzir a frequência de danos F a um valor tolerável, devem ser consideradas
+medidas de proteção que influenciam principalmente os componentes F , F e F . Medidas
+M Z c
+adequadas incluem:
+• Caso D: a instalação de um SPDA de NP III, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,1
+B
+e o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo,
+EB
+por consequência, os valores de P e P pelo mesmo fator. A instalação de extintores de
+U V
+incêndio nas zonas Z3, Z4 e Z5 reduzindo rp de 1 para 0,5 nessas zonas. Adicionalmente,
+a instalação de sistema coordenado de DPS nas linhas de energia e de sinal (DPS Classe
+II), essa medida reduz o valor de P de 1 para 0,05.
+SPD
+• Utilizando esses valores nas equações correspondentes, são obtidos novos valores para
+as frequências de danos, conforme apresentados na Tabela 2.2.15.
+TABELA 2.2.15 - EDIFÍCIO DE ESCRITÓRIOS: FREQUÊNCIA
+DE DANOS F PARA ESTRUTURA PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+F - - 0 0 0
+B
+F - - 0,059 0,059 0,059
+C
+F - - 0,419 0,419 0,419
+M
+F - - 0,007 0,007 0,007
+V
+F - - 0,007 0,007 0,007
+W
+F - - 0,242 0,242 0,242
+Z
+F - - 0,733 0,733 0,733
+F
+T
+(Frequência Não aplicável Não aplicável 1 1 1
+tolerável)
+Valor Valor Valor
+Avaliação Não aplicável Não aplicável
+aceitável aceitável aceitável
+30 31
+
+--- PÁGINA 32 ---
+Observa-se que as medidas de proteção adotadas nos Casos A, B e C foram insuficientes
+para que a frequência de danos F atingisse um valor inferior ao tolerável F . Nessas
+T
+condições, tornou-se necessário definir medidas adicionais de proteção, conforme
+descritas no Caso D, as quais se mostraram eficazes para que a frequência de danos F
+fosse reduzida a um valor inferior ao tolerável F . A escolha da solução é atribuição do
+T
+responsável técnico (RT) e deve ser definida com base em critérios técnicos e econômicos.
+CENÁRIO ALTERNATIVO - LOCALIZAÇÃO
+EM MUNICÍPIO COM N BAIXO
+G
+A seguir, é apresentado de forma resumida um cenário alternativo, no qual a estrutura do
+edifício de escritórios está localizada em um município com N mais baixo que no cenário
+G
+padrão. Adotou-se o município de Salvador - BA, cuja densidade de descargas atmosféricas
+é N = 4 (raios / km² / ano). Todos os valores relativos às características da estrutura e das
+G
+linhas são mantidos, com exceção da sua localização.
+Os cálculos do cenário alternativo foram realizados com base nos mesmos critérios
+adotados no cenário padrão. O risco calculado para a estrutura não protegida é
+apresentado na Tabela 2.2.16. A frequência de danos F calculada para a estrutura não
+protegida é apresentada na Tabela 2.2.17.
+TABELA 2.2.16 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+1
+Tipo de
+Símbolo Z1 Z2 Z3 Z4 Z5 Estrutura
+danos
+R ≈0 - ≈0 ≈0 ≈0 ≈0
+D1 A
+Ferimentos
+devido a R =
+U ≈0 ≈0 ≈0 ≈0 ≈0 ≈0
+choque R +R
+U/P U/T
+R - - 0,221 2,64 0,077 2,94
+B
+D2
+Danos físicos R =
+V - - 0,048 0,576 0,017 0,642
+R +R
+V/P V/T
+R ≈0 ≈0 0,269 3,22 0,094 R = 3,58
+1 1
+R (risco tolerável) R > R: proteção contra descargas atmosféricas é requerida R = 1
+T 1 T T
+Avaliação Risco não aceitável
+32
+
+--- PÁGINA 33 ---
+TABELA 2.2.17 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+F - - 0 0 0
+B
+F - - 0,110 0,110 0,110
+C
+F - - 1,51 1,51 1,51
+M
+F - - 0,024 0,024 0,024
+V
+F - - 0,024 0,024 0,024
+W
+F - - 0,880 0,880 0,880
+Z
+F - - 2,55 2,55 2,55
+F
+T
+(Frequência Não aplicável Não aplicável 1 1 1
+tolerável)
+Valor não Valor não Valor não
+Avaliação Não aplicável Não aplicável
+aceitável aceitável aceitável
+De acordo com a Tabela 2.1.16, as principais contribuições para o valor do risco são dadas
+por:
+A. componente R , associada a descargas atmosféricas na estrutura, de 82%.
+B
+B. componente R , associada a descargas atmosféricas nas linhas, de 18%;
+V
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R e R , conforme indica a Tabela 3 da ABNT NBR 5419-
+V B
+2:2026. Foram considerados os mesmos casos adotados no cenário padrão. Os resultados
+obtidos estão apresentados na Tabela 2.2.18.
+TABELA 2.2.18 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO): COMPONENTES
+DE RISCO RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado Caso A)
+Tipo de danos Símbolo
+x 10-5
+R ≈0
+D1 A
+Ferimentos devido a choque
+R = R + R ≈0
+U U/P U/T
+R 0,587
+D2 B
+Danos físicos
+R 0,032
+V
+R 0,620
+1
+R (risco tolerável) 1
+T
+Avaliação Risco aceitável
+32 33
+
+--- PÁGINA 34 ---
+Para este cenário alternativo, as medidas de proteção adotadas no Caso A mostraram-se
+suficientes para que o risco R atingisse um valor inferior ao risco tolerável R , tornando
+1 T
+desnecessárias as medidas de proteção dos Casos B e C. Esse resultado evidencia o
+impacto do valor de N no resultado da análise de risco. Estruturas localizadas em regiões
+G
+com valores elevados de N tendem a requerer medidas de proteção mais rigorosas.
+G
+No entanto, observa-se que as medidas de proteção do Caso A não são suficientes para
+atingir valores de frequência de danos F inferiores à frequência tolerável F . Portanto,
+T
+medidas de proteção adicionais são necessárias. Para reduzir a frequência de danos
+F a um valor tolerável, devem ser consideradas medidas de proteção que influenciam
+principalmente os componentes F , F e F . Medidas adequadas incluem:
+M Z c
+• Caso E: a instalação de um SPDA de NP IV, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,1 e
+B
+o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo, por
+EB
+consequência, os valores de P e P pelo mesmo fator. Adicionalmente, a instalação de
+U V
+sistema coordenado de DPS nas linhas de energia e de sinal das zonas Z3, Z4 e Z5 (DPS
+Classe II), essa medida reduz o valor de P de 1 para 0,05.
+SPD
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para as
+frequências de danos, conforme apresentados na Tabela 2.2.19.
+TABELA 2.2.19 - EDIFÍCIO DE ESCRITÓRIOS (CENÁRIO ALTERNATIVO):
+FREQUÊNCIA DE DANOS F PARA ESTRUTURA PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+F - - 0 0 0
+B
+F - - 0,011 0,011 0,011
+C
+F - - 0,076 0,076 0,076
+M
+F - - 0,001 0,001 0,001
+V
+F - - 0,001 0,001 0,001
+W
+F - - 0,044 0,044 0,044
+Z
+F - - 0,133 0,133 0,133
+F
+T
+(Frequência Não aplicável Não aplicável 1 1 1
+tolerável)
+Avaliação Não aplicável Não aplicável Valor aceitável Valor aceitável Valor aceitável
+34
+
+--- PÁGINA 35 ---
+Observa-se que as medidas de proteção adotadas no Caso A foram insuficientes para que a
+frequência de danos F atingisse um valor inferior ao tolerável F . Nessas condições, tornou-
+T
+se necessário definir medidas adicionais de proteção, conforme descritas no Caso D, as
+quais se mostraram eficazes para que a frequência de danos F fosse reduzida a um valor
+inferior ao tolerável F . A escolha da solução é atribuição do responsável técnico (RT) e
+T
+deve ser definida com base em critérios técnicos e econômicos.
+2.3. HOSPITAL
+DADOS RELEVANTES E CARACTERÍSTICAS
+Este é um caso mais complexo que considera um hospital com ala de quartos, ala de
+cirurgia e unidade de terapia intensiva (UTI). O hospital presta atendimento contínuo, com
+funcionamento ininterrupto e ocupação permanente de algumas áreas.
+O hospital está localizado em um terreno plano sem estruturas vizinhas. A densidade
+de descargas atmosféricas a ser considerada é N = 8 (raios / km² / ano), uma vez que o
+G
+hospital está localizado em Almenara / MG, cidade com N = 8.
+G
+O hospital recebe uma linha de energia e uma linha de sinal, além de duas linhas de água e
+gás em tubulação metálica.
+As linhas de sinal utilizam fibra óptica sem condutores metálicos, assim como os sistemas
+internos que a elas se conectam. Desta forma, como não é possível ocorrer a condução ou
+a indução de surtos nessas linhas, estas podem ser desconsideradas para fins da análise de
+risco e da avaliação da frequência de danos.
+Os dados da edificação e dos arredores estão na Tabela 2.3.1.
+Os dados referentes às linhas elétricas e aos sistemas internos a elas conectados estão na
+Tabela 2.3.2.
+34 35
+
+--- PÁGINA 36 ---
+TABELA 2.3.1 - HOSPITAL: CARACTERÍSTICAS
+AMBIENTAIS E GLOBAIS DA ESTRUTURA
+Parâmetro Comentário Símbolo Valor Referência
+(conforme ABNT NBR
+5419-2)
+Densidade
+de descargas
+atmosféricas Almenara / MG N 8 Tabela F.1
+G
+(raios / km² / ano)
+Dimensões da
+- L, W, H 50, 150, 10 -
+estrutura (m)
+Fator de localização
+Estrutura isolada C 1 Tabela A.1
+da estrutura D
+Robusta: estrutura
+Tipo da construção metálica ou concreto r 1 Tabela C.7
+S
+armado
+SPDA Nenhum P 1 Tabela B.2
+B
+DPS Nenhuma P 1 Tabela B.7
+EB
+Blindagem em forma
+Nenhuma K 1 Equação (B.5)
+de malha S1
+TABELA 2.3.2 - HOSPITAL: LINHA ELÉTRICA DE ENERGIA
+Referência
+Parâmetro de
+Comentário Símbolo Valor (conforme ABNT NBR
+entrada
+5419-2)
+Comprimento (m) a - L 500 -
+L
+Fator de instalação Enterrado C 0,5 Tabela A.2
+I
+AT (com transformador
+Fator tipo de linha C 0,2 Tabela A.3
+AT/BT) T
+Fator ambiental Suburbano C 0,5 Tabela A.4
+E
+Linha blindada
+interligada ao mesmo
+Blindagem da linha
+barramento de R R ≤ 1 Tabela B.8
+(Ω/km) S S
+equipotencialização
+que o equipamento
+Linha blindada C 1
+LD
+interligada ao mesmo
+Blindagem,
+barramento de Tabela B.4
+aterramento, isolação
+equipotencialização C 0
+LI
+que o equipamento
+Estrutura adjacente - L, W, H 50, 35, 10 -
+J J J
+36
+
+--- PÁGINA 37 ---
+Estrutura cercada por
+Fator de localização da
+objetos da mesma C 0,5 Tabela A.1
+estrutura adjacente DJ
+altura
+Tensão suportável dos
+- U 2,5 -
+sistemas internos (kV) W
+K 0,4 Equação (B.7)
+S4
+- Parâmetros resultantes P 0,2 Tabela B.8
+LD
+P 0,3 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.4.1 da ABNT NBR
+L L
+5419-2)
+DEFINIÇÃO DAS ZONAS EM UM HOSPITAL
+Foram definidas as seguintes zonas:
+A. Z1, área externa ao edifício;
+B. Z2, cobertura do edifício;
+C. Z3, bloco de apartamentos;
+D. Z4, bloco cirúrgico;
+E. Z5, unidade de terapia intensiva (UTI).
+Considera-se que:
+• o tipo de superfície difere entre as áreas externas e o interior do edifício;
+• existem dois compartimentos à prova de fogo, sendo o primeiro correspondente ao
+bloco de apartamentos, Z3, e o segundo composto pelo bloco cirúrgico e pela unidade
+de terapia intensiva, Z4 e Z5;
+• em todas as zonas internas, Z3, Z4 e Z5, existem sistemas internos conectados à energia
+elétrica e às linhas de sinal;
+• não existe blindagem espacial;
+• a UTI abriga um grande número de sistemas eletrônicos sensíveis, sendo possível a
+adoção de blindagem espacial como medida de proteção.
+Nas diferentes zonas, internas e externas ao hospital, considera-se um número total de
+1010 pessoas.
+O número de pessoas, o tempo de presença e os valores econômicos associados a cada
+zona são distintos. A distribuição dentro de cada zona individual, bem como os valores
+totais, é apresentada na Tabela 2.3.3. Esses valores serão utilizados posteriormente para a
+subdivisão das perdas totais em frações correspondentes a cada zona.
+36 37
+
+--- PÁGINA 38 ---
+TABELA 2.3.3 - HOSPITAL: DISTRIBUIÇÃO DAS PESSOAS E PERDAS RELEVANTES NAS ZONAS
+Zona Número de pessoas Tempo de presença (h/a)
+Z1 (externa) 10 175
+Z2 (cobertura) 10 90
+Z3 (apartamentos) 950 8760
+Z4 (bloco cirúrgico) 35 3100
+Z5 (UTI) 5 8760
+Os parâmetros definidos para as zonas estão apresentados da Tabela 2.3.4 até a Tabela
+2.3.8.
+TABELA 2.3.4 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z1 (EXTERNA AO EDIFÍCIO)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR
+5419-2)
+Tipo de piso Concreto r 10-2 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Nenhum r 0 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia Fiação
+Não se aplica K - Tabela B.5
+Interna S3P
+Energia DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Sinal Fiação Interna Não se aplica K - Tabela B.5
+S3T
+Sinal DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Tipo de perigo
+Nenhum h 1 Tabela C.6
+especial z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 0,1 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+Fator para n/n Xt / 8760=
+z t z - 2 X 10-4 Tabela C.1
+pessoas na zona 10/1010 X 175/8760
+38
+
+--- PÁGINA 39 ---
+L 1,98 X 10-8 Equação (C.1)
+A
+L 1,98X 10-8 Equação (C.2)
+U
+- Parâmetros resultantes
+L 0 Equação (C.3)
+B
+L 0 Equação (C.3)
+V
+TABELA 2.3.5 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z2 (COBERTURA)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT
+NBR 5419-2)
+Tipo de piso Asfalto r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Nenhum r 0 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia
+Não se aplica K - Tabela B.5
+S3P
+Fiação Interna
+Energia
+Não se aplica P - Tabela B.3
+SPD
+DPS coordenados
+Sinal
+Não se aplica K - Tabela B.5
+S3T
+Fiação Interna
+Sinal
+Não se aplica P - Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo
+Nenhum h 1 Tabela C.6
+especial z
+D1: tensão de toque
+L 10-2 Tabela C.2
+e passo T
+L1: perda de vida
+D2: danos físicos L 0,1 Tabela C.2
+humana F
+D3: falhas de
+L - Tabela C.2
+sistemas internos O
+Fator para pessoas n/n Xt / 8760=
+z t z - 1X 10-4 Tabela C.1
+na zona 10/1010 X 90/8760
+L 1,02 X 10-11 Equação (C.1)
+A
+L 1,02 X 10-11 Equação (C.2)
+Parâmetros U
+-
+resultantes
+L 0 Equação (C.3)
+B
+L 0 Equação (C.3)
+V
+38 39
+
+--- PÁGINA 40 ---
+TABELA 2.3.6 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z3 (BLOCO DE APARTAMENTOS)
+Referência
+Parâmetro Comentário Símbolo Valor (conforme ABNT NBR
+5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Normal r 10-2 Tabela C.5
+f
+Proteção contra Instalações de alarme
+r 0,2 Tabela C.4
+incêndio automáticoa, b p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia Fiação Não blindada (evitando
+K 0,2 Tabela B.5
+Interna laços médios) S3P
+Energia DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Sinal Fiação Interna Não se aplica K - Tabela B.5
+S3T
+Sinal DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Dificuldade de
+evacuação (por
+Tipo de perigo
+exemplo, estrutura com h 5 Tabela C.6
+especial z
+pessoas imobilizadas,
+hospitais)
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 10-1 Tabela C.2
+humana F
+D3: falhas de sistemas
+L 10-3 Tabela C.2
+internos O
+n/n X t/8760=
+Fator para pessoas na z t z
+950/1010 X 8760/ 8760 - 0,94 Tabela C.1
+zona
+L 9,41 X 10-8 Equação (C.1)
+A
+L 9,41 X 10-8 Equação (C.2)
+U
+L 9,41 X 10-4 Equação (C.3)
+B
+L 9,41 X 10-4 Equação (C.3)
+V
+- Parâmetros resultantes
+L 9,41 X 10-4 Tabela C.3
+C
+L 9,41 X 10-4 Tabela B.1
+M
+L 9,41 X 10-4 Tabela B.6
+W
+L 9,41 X 10-4 Tabela C.5
+Z
+a Somente se protegidas contra sobretensões e outros danos.
+b Se o local dispõe de pessoas capacitadas para combater o incêndio no local.
+40
+
+--- PÁGINA 41 ---
+TABELA 2.3.7 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z4 (BLOCO CIRÚRGICO)
+Referência
+Parâmetro Comentário Símbolo Valor
+(conforme ABNT NBR 5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra choque
+Nenhuma P 1 Tabela B.1
+(estrutura) TA
+Proteção contra choque
+Nenhuma P 1 Tabela B.6
+(linha) TU
+Risco de incêndio Baixo r 10-3 Tabela C.5
+f
+Proteção contra Instalações
+r 0,2 Tabela C.4
+incêndio de alarme automáticoa, b p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Não blindada (evitando
+Energia Fiação Interna K 0,01 Tabela B.5
+laços pequenos) S3P
+Energia DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Sinal Fiação Interna Não se aplica K - Tabela B.5
+S3T
+Sinal DPS coordenados Não se aplica P - Tabela B.3
+SPD
+Dificuldade de evacuação
+(por exemplo, estrutura
+Tipo de perigo especial h 5 Tabela C.6
+com pessoas imobilizadas, z
+hospitais)
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 10-1 Tabela C.2
+humana F
+D3: falhas de sistemas
+L 10-2 Tabela C.2
+internos O
+n/n X t/8760=
+Fator para pessoas na z t z
+- 1,2 X 10-2 Tabela C.1
+zona 35/1010 X 3100/8760
+L 1,23 X 10-9 Equação (C.1)
+A
+L 1,23 X 10-9 Equação (C.2)
+U
+L 1,23 X 10-6 Equação (C.3)
+B
+L 1,23 X 10-6 Equação (C.3)
+V
+- Parâmetros resultantes
+L 1,23 X 10-4 Equação (C.4)
+C
+L 1,23 X 10-4 Equação (C.4)
+M
+L 1,23 X 10-4 Equação (C.4)
+W
+L 1,23 X 10-4 Equação (C.4)
+Z
+a Somente se protegidas contra sobretensões e outros danos.
+b Se o local dispõe de pessoas capacitadas para combater o incêndio no local.
+40 41
+
+--- PÁGINA 42 ---
+TABELA 2.3.8 - HOSPITAL: FATORES VÁLIDOS PARA A ZONA Z5 (UTI)
+Referência
+Parâmetro Comentário Símbolo Valor (conforme ABNT NBR
+5419-2)
+Tipo de piso Linóleo r 10-5 Tabela C.3
+t
+Proteção contra choque
+Nenhuma P 1 Tabela B.1
+(estrutura) TA
+Proteção contra choque
+Nenhuma P 1 Tabela B.6
+(linha) TU
+Risco de incêndio Baixo r 10-3 Tabela C.5
+f
+Proteção contra Instalações
+r 0,2 Tabela C.4
+incêndio de alarme automáticoa, b p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Não blindada (evitando
+Energia Fiação Interna K 0,01 Tabela B.5
+laços pequenos) S3P
+Energia DPS
+Não se aplica P - Tabela B.3
+coordenados SPD
+Sinal Fiação Interna Não se aplica K - Tabela B.5
+S3T
+Sinal DPS coordenados Não se aplica P - Tabela B.3
+SPD
+Dificuldade de evacuação
+(por exemplo, estrutura
+Tipo de perigo especial com pessoas imobilizadas, h 5 Tabela C.6
+z
+hospitais)
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 10-1 Tabela C.2
+humana F
+D3: falhas de sistemas
+L 10-2 Tabela C.2
+internos O
+Fator para pessoas na n/n X t/8760=
+z t z - 5 X 10-3 Tabela C.1
+zona 5/1010 X 8760/8760
+L 4,95 X 10-10 Equação (C.1)
+A
+L 4,95 X 10-10 Equação (C.2)
+U
+L 4,95 X 10-7 Equação (C.3)
+B
+L 4,95 X 10-7 Equação (C.3)
+V
+- Parâmetros resultantes
+L 4,95 X 10-5 Equação (C.4)
+C
+L 4,95 X 10-5 Equação (C.4)
+M
+L 4,95 X 10-5 Equação (C.4)
+W
+L 4,95 X 10-5 Equação (C.4)
+Z
+a Somente se protegidas contra sobretensões e outros danos.
+b Se o local dispõe de pessoas capacitadas para combater o incêndio no local.
+42
+
+--- PÁGINA 43 ---
+CÁLCULO DOS PARÂMETROS RELEVANTES
+Cálculos são apresentados na Tabela 2.3.9 para a área de exposição equivalente e na
+Tabela 2.3.10 para o número esperado de eventos perigosos.
+TABELA 2.3.9 - HOSPITAL: ÁREAS DE EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS
+Referência
+Resultado
+Símbolo
+m²
+Equação da ABNT NBR 5419-2
+A 2,23 X 104 (A.2)
+D
+Estrutura
+A 9,85 X 105 (A.6)
+M
+A 2,00 X 104 (A.8)
+L/P
+Linha de energia A 2,00 X 106 (A.10)
+I/P
+A 9,68 X 103 (A.2)
+DJ/P
+A 0 (A.8)
+L/T
+Linha de sinal A 0 (A.10)
+I/T
+A 0 (A.2)
+DJ/T
+TABELA 2.3.10 - HOSPITAL: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS
+Referência
+Resultado
+Símbolo
+1/ano
+Equação da ABNT NBR 5419-2
+N 1,79 X 10-1 (A.3)
+D
+Estrutura
+N 7,88 (A.5)
+M
+N 8 X 10-3 (A.7)
+L/P
+Linha de energia N 8 X 10-1 (A.9)
+I/P
+N 7,74 X 10-3 (A.4)
+DJ/P
+N 0 (A.7)
+L/T
+Linha de sinal N 0 (A.9)
+I/T
+N 0 (A.4)
+DJ/T
+42 43
+
+--- PÁGINA 44 ---
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO
+1
+O risco R pode ser expresso, de acordo com a Equação (1) da ABNT NBR 5419-2.
+1
+Os componentes de risco devem ser avaliados conforme a Tabela 6 da ABNT NBR 5419-
+2. Os componentes considerados e a avaliação do risco total são apresentados na Tabela
+2.3.11.
+TABELA 2.3.11 - HOSPITAL: RISCO R PARA ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+1
+Tipo de
+Símbolo Z1 Z2 Z3 Z4 Z5 Estrutura
+danos
+R ≈0 ≈0 0,002 ≈0 ≈0 0,002
+D1 A
+Ferimentos
+R =
+devido a U
+R + R ≈0 ≈0 ≈0 ≈0 ≈0 ≈0
+choque U/P U/T
+R - - 16,8 0,022 0,009 16,8
+B
+D2
+R =
+Danos físicos V
+R + R - - 0,003 ≈0 ≈0 0,003
+V/P V/T
+R - - 16,8 2,19 0,884 19,9
+C
+R - - 4,75 0,002 ≈0 4,75
+M
+D3 R =
+W
+Falha de R + R - - 0,296 0,039 0,016 0,350
+W/P W/T
+sistemas
+internos
+R =
+Z
+R + R
+Z/P Z/T
+- - - - - -
+R ≈0 ≈0 38,9 2,25 0,909 R = 42,1
+1 1
+R (risco tolerável) R > R: proteção contra descargas atmosféricas é requerida
+T 1 T
+Avaliação Risco não aceitável
+Como o valor obtido R =42,1 x 10-5 é superior ao valor do risco tolerável
+1
+R =10-5, conclui-se que a proteção contra descargas atmosféricas é requerida para a
+T
+estrutura.
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F
+A frequência de danos F pode ser calculada de acordo com a Equação (14) da ABNT NBR
+5419-2. As frequências parciais de danos devem ser analisadas individualmente quando se
+fizer necessária a definição de medidas de proteção.
+44
+
+--- PÁGINA 45 ---
+Neste estudo de caso, considera-se que o hospital consiste em um sistema crítico, cuja
+falha afetaria uma comunidade, como cidade, região ou bairro. Dessa forma, estabelece-se
+a frequência de danos tolerável como F = 0,1 falha/ano para todas as zonas de estudo nas
+T
+quais a frequência de danos é relevante, Z3, Z4 e Z5.
+A frequência de danos F e as respectivas frequências parciais são apresentadas na Tabela
+2.3.12
+TABELA 2.3.12 - HOSPITAL: FREQUÊNCIA DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+F - - 0 0 0
+B
+F - - 0,179 0,179 0,179
+C
+F - - 0,051 ≈0 ≈0
+M
+F - - 0,016 0,016 0,016
+V
+F - - 0,003 0,003 0,003
+W
+F - - 0 0 0
+Z
+F - - 0,248 0,198 0,198
+F
+T
+(Frequência Não aplicável Não aplicável 0,1 0,1 0,1
+tolerável)
+Valor não Valor não Valor não
+Avaliação Não aplicável Não aplicável
+aceitável aceitável aceitável
+Observa-se que a frequência de danos F é superior à frequência tolerável F em todas
+T
+as zonas de estudo nas quais a avaliação é relevante. Dessa forma, torna-se necessária a
+adoção de medidas de proteção para adequação dessa condição.
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO
+1
+De acordo com a Tabela 2.3.11, as principais contribuições para o valor do risco são dadas
+por:
+A. componente R , associada a falha dos sistemas internos devido a descargas
+C
+atmosféricas na estrutura, de 47%.
+B. componente R , associada a descargas atmosféricas na estrutura, de 39%;
+B
+C. componente R , associada a falha dos sistemas internos devido a descargas
+M
+atmosféricas próximo da estrutura, de 12%.
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R , R e R , conforme indica a Tabela 3 da ABNT NBR
+C M B
+5419-2:2026. Medidas adequadas incluem:
+44 45
+
+--- PÁGINA 46 ---
+• Caso A:
+- A instalação de um SPDA de NP I, incluindo as ligações equipotenciais de descargas
+atmosféricas obrigatórias (DPS Classe I de NP I). Conforme indicado nas Tabelas B.2 e B.7
+da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,02 e o valor de P , em
+B EB
+função dos DPS nas linhas conectadas, de 1 para 0,01, reduzindo, por consequência, os
+valores de P e P pelo mesmo fator.
+U V
+- Instalar DPS coordenado nas linhas elétricas de Z3, Z4 e Z5 (1,5x) melhor que NP I,
+reduzindo P de 1 para 0,005.
+SPD
+- Instalar nas zonas Z4 e Z5 uma blindagem tipo malha com wm = 0,5 m.
+• Caso B:
+- A instalação de um SPDA de NP I, incluindo as ligações equipotenciais de descargas
+atmosféricas obrigatórias (DPS Classe I de NP I). Conforme indicado nas Tabelas B.2 e B.7
+da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,02 e o valor de P , em
+B EB
+função dos DPS nas linhas conectadas, de 1 para 0,01, reduzindo, por consequência, os
+valores de P e P pelo mesmo fator.
+U V
+- Instalar DPS coordenado nas linhas elétricas de Z3, Z4 e Z5 de NP I, reduzindo P de
+SPD
+1 para 0,01.
+- Instalar nas zonas Z4 e Z5 uma blindagem tipo malha com wm = 0,5 m.
+• Caso C:
+- A instalação de um SPDA de NP I, incluindo as ligações equipotenciais de descargas
+atmosféricas obrigatórias (DPS Classe I de NP I). Conforme indicado nas Tabelas B.2 e B.7
+da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,02 e o valor de P , em
+B EB
+função dos DPS nas linhas conectadas, de 1 para 0,01, reduzindo, por consequência, os
+valores de P e P pelo mesmo fator.
+U V
+- Instalar DPS coordenado nas linhas elétricas de Z3, Z4 e Z5 de NP I, reduzindo P
+SPD
+de 1 para 0,01.
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para os
+componentes de risco, conforme apresentados na Tabela 2.3.13.
+TABELA 2.3.13 - HOSPITAL: COMPONENTES DE RISCO RELEVANTES
+AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado A) Resultado B) Resultado C)
+Tipo de danos Símbolo
+x 10-5 x 10-5 x 10-5
+R ≈0 ≈0 ≈0
+D1 A
+Ferimentos devido a
+choque R = R + R ≈0 ≈0 ≈0
+U U/P U/T
+R 0,337 0,337 0,337
+D2 B
+Danos físicos
+R 0,003 0,003 0,003
+V
+46
+
+--- PÁGINA 47 ---
+R 0,099 0,199 0,199
+C
+R 0,024 0,048 0,048
+M
+D3
+R =
+Falha de sistemas W 0,002 0,004 0,004
+R + R
+internos W/P W/T
+R =
+Z - - -
+R + R
+Z/P Z/T
+R 0,465 0,589 0,589
+1
+R (risco tolerável) 1 1 1
+T
+Avaliação Risco aceitável Risco aceitável Risco aceitável
+Observa-se que as medidas de proteção adotadas nos três casos foram suficientes para
+que o risco R atingisse um valor inferior ao risco tolerável R . A escolha da solução é
+1 T
+atribuição do responsável técnico (R ) e deve ser definida com base em critérios técnicos e
+T
+econômicos.
+FREQUÊNCIA DE DANOS F - SELEÇÃO
+DAS MEDIDAS DE PROTEÇÃO
+De acordo com a Tabela 2.3.12, as principais contribuições para o valor da frequência de
+danos são dadas por:
+A. frequência parcial F , associada a descargas atmosféricas na estrutura, de 72% (para Z3)
+C
+a 90% (para Z4 e Z5);
+B. frequência parcial F , associada a descargas atmosféricas próximas da estrutura, de 0%
+M
+(para Z4 e Z5) a 20% (para Z3).
+C. frequências parciais F e F , associadas a descargas atmosféricas nas linhas,
+V W
+respectivamente de 6% e 1% (para Z3) e de 8% e 2% (para Z4 e Z5).
+A adoção das medidas de proteção elencadas nos Casos A, B e C, por si só, já reduz a
+frequência de danos. Utilizando esses valores nas equações correspondentes, obtêm-
+se novos valores para a frequência de danos, conforme apresentados na Tabela 2.3.14.
+Verifica-se, portanto, que não são necessárias medidas de proteção adicionais quando
+adotadas as medidas descritas nos Casos A, B e C.
+46 47
+
+--- PÁGINA 48 ---
+TABELA 2.3.14 - HOSPITAL: FREQUÊNCIA DE DANOS F PARA ESTRUTURA PROTEGIDA
+Símbolo Z1 Z2 Z3 Z4 Z5
+1,32 X 10-3 1,07 X 10-3 1,07 X 10-3
+F (Caso A) - -
+Valor aceitável Valor aceitável Valor aceitável
+2,48 X 10-3 1,98 X 10-3 1,98 X 10-3
+F (Caso B) - -
+Valor aceitável Valor aceitável Valor aceitável
+2,48 X 10-3 1,98 X 10-3 1,98 X 10-3
+F (Caso C) - -
+Valor aceitável Valor aceitável Valor aceitável
+F
+T Não aplicável Não aplicável 1 X 10-1 1 X 10-1 1 X 10-1
+(Frequência tolerável)
+2.4. EDIFÍCIO RESIDENCIAL MULTIFAMILIAR
+O edifício residencial multifamiliar não possui proteção existente contra descargas
+atmosféricas. Trata-se de um bloco de apartamentos, localizado em terreno plano,
+sem a presença de estruturas vizinhas. A densidade de descargas atmosféricas ao
+solo é determinada com base no município onde a estrutura está situada. O edifício
+é permanentemente ocupado e assume-se que não há presença de pessoas fora da
+edificação durante a ocorrência de tempestades.
+A alimentação é por uma linha elétrica de energia enterrada em baixa tensão e por uma
+linha elétrica de sinal enterrada, não havendo partes condutivas externas conectadas à
+estrutura.
+Os dados do edifício e de seu entorno são apresentados na Tabela 2.4.1. Os dados relativos
+às linhas elétricas e aos sistemas internos a elas conectados são apresentados na Tabela
+2.4.2, para a linha elétrica de energia, e na Tabela 2.4.3, para a linha elétrica de sinal. A
+última coluna dessas tabelas indica as referências utilizadas para a determinação dos
+valores adotados. Nos casos em que não há justificativa ou referência a itens específicos,
+os valores foram selecionados de forma hipotética, exclusivamente para fins deste
+exemplo.
+48 49
+
+--- PÁGINA 49 ---
+TABELA 2.4.1 - EDIFÍCIO RESIDENCIAL: CARACTERÍSTICAS AMBIENTAIS E GLOBAIS DA ESTRUTURA
+Referência
+Parâmetro Comentário Símbolo Valor (conforme ABNT NBR
+5419-2)
+Densidade
+de descargas
+atmosféricas Caruaru / PE N 4 Tabela F.1
+G
+(raios / km² / ano)
+Dimensões da
+- L, W, H 30,20,40 -
+estrutura (m)
+Fator de localização
+Estrutura isolada C 1 Tabela A.1
+da estrutura D
+Robusta: estrutura
+Tipo da construção metálica ou concreto r 1 Tabela C.7
+S
+armado
+SPDA Nenhum P 1 Tabela B.2
+B
+DPS Nenhum P 1 Tabela B.7
+EB
+Blindagem em forma
+Nenhuma K 1 Equação (B.5)
+de malha S1
+TABELA 2.4.2 - EDIFÍCIO RESIDENCIAL: LINHA ELÉTRICA DE ENERGIA
+Referência
+Parâmetro de
+Comentário Símbolo Valor
+entrada (conforme ABNT
+NBR 5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Enterrada C 0,5 Tabela A.2
+I
+Fator tipo de linha Linha BT C 1 Tabela A.3
+T
+Fator ambiental Suburbano C 0,5 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização
+Nenhum C - Tabela A.1
+da estrutura adjacente DJ
+Tensão suportável dos
+- U 2,5 -
+sistemas internos (kV) W
+K 0,4 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,3 Tabela B.9
+LI
+a Quando o comprimento L da Seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.4.1 da ABNT NBR
+L L
+5419-2)
+48 4499
+
+--- PÁGINA 50 ---
+TABELA 2.4.3 - EDIFÍCIO RESIDENCIAL: LINHA ELÉTRICA DE SINAL
+Referência
+Parâmetro de entrada Comentário Símbolo Valor (conforme ABNT NBR
+5419-2)
+Comprimento (m) a - L 1000 -
+L
+Fator de instalação Enterrada C 0,5 Tabela A.2
+I
+Fator tipo de linha Linha de sinais C 1 Tabela A.3
+T
+Fator ambiental Suburbano C 0,5 Tabela A.4
+E
+Blindagem da linha
+Não blindada R - Tabela B.8
+(Ω/km) S
+C 1
+Blindagem, LD
+Nenhuma Tabela B.4
+aterramento, isolação
+C 1
+LI
+Estrutura adjacente Nenhuma L, W, H - -
+J J J
+Fator de localização da
+Nenhum C - Tabela A.1
+estrutura adjacente DJ
+Tensão suportável dos
+- U 1,5 -
+sistemas internos (kV) W
+K 0,67 Equação (B.7)
+S4
+Parâmetros
+- P 1 Tabela B.8
+resultantes LD
+P 0,5 Tabela B.9
+LI
+a Quando o comprimento L da seção da linha é desconhecido, L = 1000 m é assumido (ver Seção A.5.1 da ABNT NBR
+L L
+5419-2)
+DEFINIÇÃO DAS ZONAS NO EDIFÍCIO RESIDENCIAL MULTIFAMILIAR
+As seguintes zonas foram definidas:
+A. Z1, área externa ao edifício;
+B. Z2, área interna ao edifício.
+Para a zona Z1, assume-se que não há presença de pessoas na área externa da residência,
+portanto o risco de choque em pessoas, R , é igual a zero. Dessa forma, a zona Z1 pode ser
+A
+desconsiderada na análise.
+No interior da residência, é definida apenas a zona Z2, considerando que:
+• a estrutura é classificada como um “edifício civil”;
+• há, nesta zona, ambos os sistemas internos (energia e sinal);
+• não há blindagem espacial;
+• a estrutura é considerada um único compartimento à prova de fogo;
+• perdas são assumidas como correspondentes aos valores médios típicos da Tabela C.1
+da ABNT NBR 5419-2.
+Os parâmetros definidos para as zonas estão apresentados da Tabela 2.4.4.
+50
+
+--- PÁGINA 51 ---
+TABELA 2.4.4 - EDIFÍCIO RESIDENCIAL: FATORES
+VÁLIDOS PARA A ZONA Z2 (INTERNA AO EDIFÍCIO)
+Referência
+Parâmetro Comentário Símbolo Valor (conforme ABNT NBR
+5419-2)
+Tipo de piso Madeira r 10-5 Tabela C.3
+t
+Proteção contra
+Nenhuma P 1 Tabela B.1
+choque (estrutura) TA
+Proteção contra
+Nenhuma P 1 Tabela B.6
+choque (linha) TU
+Risco de incêndio Baixo r 10-3 Tabela C.5
+f
+Proteção contra
+Nenhuma r 1 Tabela C.4
+incêndio p
+Blindagem espacial
+Nenhuma K 1 Equação (B.6)
+interna S2
+Energia
+Não blindada (evitando
+K 0,2 Tabela B.5
+laços médios) S3P
+Fiação Interna
+Energia
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Sinal
+Não blindada (evitando
+K 0,5 Tabela B.5
+laços grandes) S3T
+Fiação Interna
+Sinal
+Nenhuma P 1 Tabela B.3
+SPD
+DPS coordenados
+Tipo de perigo especial Baixo nível de pânico h 2 Tabela C.6
+z
+D1: tensão de toque e
+L 10-2 Tabela C.2
+passo T
+L1: perda de vida
+D2: danos físicos L 10-1 Tabela C.2
+humana F
+D3: falhas de sistemas
+L - Tabela C.2
+internos O
+n/n X t/8760=
+Fator para pessoas na z t z
+- 1 Tabela C.1
+zona
+200/200 X 8760/8760
+L 10-7 Equação (C.1)
+A
+L 10-7 Equação (C.2)
+Parâmetros U
+resultantes
+L 2,0 X 10-4 Equação (C.3)
+B
+L 2,0 X 10-4 Equação (C.3)
+V
+CÁLCULO DOS PARÂMETROS RELEVANTES
+Cálculos são apresentados na Tabela 2.4.5 para a área de exposição equivalente e na
+Tabela 2.4.6 para o número esperado de eventos perigosos.
+50 51
+
+--- PÁGINA 52 ---
+TABELA 2.4.5 - EDIFÍCIO RESIDENCIAL: ÁREAS DE
+EXPOSIÇÃO EQUIVALENTE DA ESTRUTURA E LINHAS
+Resultado Referência
+Símbolo
+m2 Equação da ABNT NBR 5419-2
+A 5,78 x 104 (A.2)
+D
+Estrutura
+A 8,35 x 105 (A.6)
+M
+A 4,00 x 104 (A.8)
+L/P
+Linha de energia A 4,00 x 106 (A.10)
+I/P
+A 0 (A.2)
+DJ/P
+A 4,00 x 104 (A.8)
+L/T
+Linha de sinal A 4,00 x 106 (A.10)
+I/T
+A 0 (A.2)
+DJ/T
+TABELA 2.4.6 - EDIFÍCIO RESIDENCIAL: NÚMERO ESPERADO ANUAL DE EVENTOS PERIGOSOS
+Resultado Referência
+Símbolo
+1/ano Equação da ABNT NBR 5419-2
+N 2,31 x 10-1 (A.3)
+D
+Estrutura
+N 3,34 (A.5)
+M
+N 4,00 x 10-2 (A.7)
+L/P
+Linha de energia N 4,00 (A.9)
+I/P
+N 0 (A.4)
+DJ/P
+N 4,00 x 10-2 (A.7)
+L/T
+Linha de sinal N 4,00 (A.9)
+I/T
+N 0 (A.4)
+DJ/T
+52
+
+--- PÁGINA 53 ---
+RISCO R - DETERMINAÇÃO DA NECESSIDADE DE PROTEÇÃO
+1
+O risco R pode ser expresso, de acordo com a Equação (1) da ABNT NBR 5419-2.
+1
+Os componentes de risco devem ser avaliados conforme a Tabela 6 da ABNT NBR 5419-
+2. Os componentes considerados e a avaliação do risco total são apresentados na Tabela
+2.4.7.
+TABELA 2.4.7 - EDIFÍCIO RESIDENCIAL: RISCO R PARA
+1
+ESTRUTURA NÃO PROTEGIDA (VALORES X 10-5)
+Tipo de danos Símbolo Z1 Z2 Estrutura
+D1 R - 0,002 0,002
+A
+Ferimentos devido a
+choque R = R R - ≈0 ≈0
+U U/P + U/T
+R - 4,63 4,63
+D2 B
+Danos físicos
+R = R R - 1,60 1,60
+V V/P + V/T
+R - 6,23 6,23
+1
+R > R: proteção contra descargas
+R (risco tolerável) 1 T R = 1
+T atmosféricas é requerida T
+Avaliação Risco não aceitável
+Como o valor R =6,23 X 10-5 é superior ao valor do risco tolerável R =10-5, conclui-se que a
+1 T
+proteção contra descargas atmosféricas é requerida para a estrutura.
+AVALIAÇÃO DA FREQUÊNCIA DE DANOS F
+A frequência de danos F pode ser calculada de acordo com a Equação (14) da ABNT NBR
+5419-2. As frequências parciais de danos devem ser analisadas individualmente quando se
+fizer necessária a definição de medidas de proteção.
+Neste estudo de caso, considera-se que o edifício residencial multifamiliar não constitui um
+sistema crítico. Conforme definição da ABNT NBR 5419-2, um sistema não crítico é aquele
+cuja falha não afetaria uma comunidade, como cidade, região ou bairro. Dessa forma,
+estabelece-se a frequência de danos tolerável como F = 1 falha/ano para todas as zonas de
+T
+estudo nas quais a frequência de danos é relevante.
+A frequência de danos F e as respectivas frequências parciais são apresentadas na Tabela
+2.4.8.
+52 53
+
+--- PÁGINA 54 ---
+TABELA 2.4.8 - EDIFÍCIO RESIDENCIAL: FREQUÊNCIA
+DE DANOS F PARA ESTRUTURA NÃO PROTEGIDA
+Símbolo Z1 Z2
+F - -
+B
+F - 2,31 X 10-1
+C
+F - 3,90 X 10-1
+M
+F - 8,00 X 10-2
+V
+F - 8,00 X 10-2
+W
+F - 3,20
+Z
+F - 3,98
+F
+T Não aplicável 1
+(Frequência tolerável)
+Avaliação Não aplicável Valor não aceitável
+Observa-se que a frequência de danos F é superior à frequência tolerável F em todas
+T
+as zonas de estudo nas quais a avaliação é relevante. Dessa forma, torna-se necessária a
+adoção de medidas de proteção para adequação dessa condição.
+RISCO R - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO
+1
+De acordo com a Tabela 2.4.7, as principais contribuições para o valor do risco são dadas
+por:
+A. componente R , associada a descargas atmosféricas na estrutura, de 74%.
+B
+B. componente R , associada a descargas atmosféricas nas linhas, de 26%;
+V
+Para reduzir o risco R a um valor tolerável, devem ser consideradas medidas de proteção
+1
+que influenciam os componentes R e R , conforme indica a Tabela 3 da ABNT NBR 5419-
+V B
+2:2026. Medidas adequadas incluem:
+• Caso A: a instalação de DPS Classe I de NP III-IV na entrada das linhas (ligação
+equipotencial para descargas atmosféricas), de modo a proteger as linhas de energia e
+de sinal da residência. De acordo com a Tabela B.7 da ABNT NBR 5419-2, essa medida
+reduz o valor de P , devido à presença de DPS nas linhas conectadas, de 1 para 0,05,
+EB
+reduzindo também os valores de P e P pelo mesmo fator. Para a adoção desta
+U V
+solução deve ser providenciado o subsistema de aterramento em conformidade com os
+requisitos da ABNT NBR 5419-3:2026.
+54
+
+--- PÁGINA 55 ---
+• Caso B: a instalação de um SPDA de NP IV, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,2
+B
+e o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo,
+EB
+por consequência, os valores de P e P pelo mesmo fator. A instalação de extintores de
+U V
+incêndio, reduzindo r de 1 para 0,5.
+p
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para os
+componentes de risco, conforme apresentados na Tabela 2.4.9.
+TABELA 2.4.9 - EDIFÍCIO RESIDENCIAL: COMPONENTES DE RISCO
+RELEVANTES AO RISCO R PARA A ESTRUTURA PROTEGIDA
+1
+Resultado Caso A) Resultado Caso B)
+Tipo de danos Símbolo
+x 10-5 x 10-5
+R 0,002 ≈0
+D1 A
+Ferimentos devido a
+choque R = R + R ≈0 ≈0
+U U/P U/T
+R 4,63 0,463
+D2 B
+Danos físicos
+R 0,080 0,040
+V
+R 4,71 0,503
+1
+R (risco tolerável) 1 1
+T
+Avaliação Risco não aceitável Risco aceitável
+Observa-se que as medidas de proteção descritas no Caso A foram insuficientes para que
+R atingisse um valor inferior ao limite considerado como tolerável (R ). Portanto, medidas
+1 T
+de proteção adicionais foram necessárias, conforme descritas no Caso B.
+A escolha da solução é atribuição do responsável técnico (R ) e deve ser definida com base
+T
+em critérios técnicos e econômicos.
+54 55
+
+--- PÁGINA 56 ---
+FREQUÊNCIA DE DANOS F - SELEÇÃO DAS MEDIDAS DE PROTEÇÃO
+De acordo com a Tabela 2.4.8, as principais contribuições para o valor da frequência de
+danos são dadas por:
+A. frequência parcial F , associada a descargas atmosféricas próximas das linhas, de 80%;
+Z
+B. frequência parcial F , associada a descargas atmosféricas próximas da estrutura, de
+M
+10%.
+C. frequência parcial F , associada a descargas atmosféricas na estrutura, de 6%;
+C
+D. frequências parciais F e F , associadas a descargas atmosféricas nas linhas, de 2% cada.
+V W
+A adoção das medidas de proteção elencadas nos Casos A e B, por si só, já reduzem a
+frequência de danos. No entanto, não são suficientes para atingir valores inferiores à
+frequência tolerável F . Portanto, medidas de proteção adicionais são necessárias.
+T
+Para reduzir a frequência de danos F a um valor tolerável, devem ser consideradas
+medidas de proteção que influenciam principalmente os componentes F , F e F . Medidas
+M Z c
+adequadas incluem:
+• Caso C: a instalação de um SPDA de NP IV, incluindo as ligações equipotenciais de
+descargas atmosféricas obrigatórias (DPS Classe I de NP III-IV). Conforme indicado nas
+Tabelas B.2 e B.7 da ABNT NBR 5419-2, essa medida reduz o valor de P de 1 para 0,2
+B
+e o valor de P , em função dos DPS nas linhas conectadas, de 1 para 0,05, reduzindo,
+EB
+por consequência, os valores de P e P pelo mesmo fator. A instalação de extintores
+U V
+de incêndio, reduzindo r de 1 para 0,5. A instalação de sistema coordenado de DPS de
+p
+energia e de sinal, reduzindo P de 1 para 0,05.
+SPD
+Utilizando esses valores nas equações correspondentes, são obtidos novos valores para as
+frequências de danos, conforme apresentados na Tabela 2.4.10.
+56
+
+--- PÁGINA 57 ---
+TABELA 2.4.10 - EDIFÍCIO RESIDENCIAL: FREQUÊNCIA
+DE DANOS F PARA Z2 NA ESTRUTURA PROTEGIDA
+Símbolo Caso A Caso B Caso C
+F - - -
+B
+F 2,31 X 10-1 2,31 X 10-1 2,26 X 10-2
+C
+F 3,90 X 10-1 3,90 X 10-1 1,96 X 10-2
+M
+F 4,00 X 10-3 4,00 X 10-3 4,00 X 10-3
+V
+F 8,00 X 10-2 8,00 X 10-2 4,00 X 10-3
+W
+F 3,20 3,20 1,60 X 10-1
+Z
+F 3,91 3,91 2,10 X 10-1
+F
+T 1 1 1
+(Frequência tolerável)
+Avaliação Valor não aceitável Valor não aceitável Valor aceitável
+Observa-se que as medidas de proteção adotadas nos Casos A e B foram insuficientes para
+que a frequência de danos F atingisse um valor inferior ao tolerável F . Nessas condições,
+T
+tornou-se necessário definir medidas adicionais de proteção, conforme descritas no Caso
+C, as quais se mostraram eficazes para que a frequência de danos F fosse reduzida a um
+valor inferior ao tolerável F . A escolha da solução é atribuição do responsável técnico (RT)
+T
+e deve ser definida com base em critérios técnicos e econômicos.
+56 57
+
+--- PÁGINA 58 ---
+3. CONCLUSÃO
+Este e-book apresentou estudos de caso de análise de risco e verificação da frequência
+de danos associados às descargas atmosféricas, desenvolvidos com base na metodologia
+estabelecida pela ABNT NBR 5419-2:2026. O material teve como objetivo oferecer
+suporte prático à aplicação da norma, por meio de exemplos representativos de diferentes
+tipologias de edificações, contribuindo para a correta interpretação dos critérios
+normativos e dos resultados obtidos.
+A análise dos casos evidenciou a influência direta de parâmetros como ocupação, tipo
+de edificação, criticidade dos sistemas, compartimentação e condições de alimentação
+elétrica e de sinal sobre os valores de risco e de frequência de danos.
+Os estudos demonstram que a aceitabilidade do risco e da frequência de danos deve ser
+avaliada de forma criteriosa e integrada, uma vez que a redução do risco a níveis toleráveis
+não implica, necessariamente, uma frequência de danos aceitável.
+Os resultados apresentados reforçam que a análise de risco constitui uma ferramenta de
+apoio à decisão técnica, permitindo a seleção de medidas de proteção contra descargas
+atmosféricas de forma proporcional e tecnicamente justificada, evitando tanto soluções
+insuficientes quanto excessivas.
+Nesse contexto, o software TELRISK foi desenvolvido como uma ferramenta de aplicação
+prática da ABNT NBR 5419-2:2026, com o objetivo de auxiliar profissionais da engenharia
+na modelagem dos cenários, no cálculo do risco e da frequência de danos e na avaliação
+das medidas de proteção. Ao associar a fundamentação normativa aos estudos de caso
+apresentados neste e-book, o TELRISK busca contribuir para análises mais consistentes,
+rastreáveis e alinhadas às boas práticas da engenharia.
+58
+
+--- PÁGINA 59 ---
+4. Referências
+As principais referências utilizadas para a elaboração deste material são:
+[1] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 5419-
+1: Proteção contra descargas atmosféricas: Parte 1: Princípios gerais. Rio
+de Janeiro, 2026.
+[2] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 5419-
+2: Proteção contra descargas atmosféricas: Parte 2: Análise de risco. Rio
+de Janeiro, 2026.
+[3] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 5419-
+3: Proteção contra descargas atmosféricas: Parte 3: Danos físicos a
+estruturas e perigos à vida. Rio de Janeiro, 2026.
+[4] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 5419-
+4: Proteção contra descargas atmosféricas: Parte 4: Sistemas elétricos e
+eletrônicos internos à estrutura. Rio de Janeiro, 2026.
+[5] INTERNATIONAL ELECTROTECHNICAL COMMISSION. IEC 62305-1:
+Protection against lightning: Part 1: General principles. Geneva, 2024.
+[6] INTERNATIONAL ELECTROTECHNICAL COMMISSION. IEC 62305-2:
+Protection against lightning: Part 2: Risk management. Geneva, 2024.
+[7] ASSOCIAÇÃO BRASILEIRA DE NORMAS TÉCNICAS. ABNT NBR 5419-
+2: Proteção contra descargas atmosféricas: Parte 2: Gerenciamento de
+risco. Rio de Janeiro, 2015.
+58 59
