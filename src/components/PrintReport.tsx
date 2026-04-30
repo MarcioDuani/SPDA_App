@@ -41,6 +41,11 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
     if (data.zones.some(z => z.KS3 >= 0 && z.KS3 < 1)) prots.push('Fiação blindada ou em eletrodutos metálicos (KS3 ativado)');
     if ((data.lineP.hasLine && data.lineP.PEB >= 0 && data.lineP.PEB < 1) || (data.lineT.hasLine && data.lineT.PEB >= 0 && data.lineT.PEB < 1)) prots.push('DPS Classe I na entrada das linhas (PEB < 1)');
     if (data.zones.some(z => z.PSPD >= 0 && z.PSPD < 1) || (data.lineP.hasLine && data.lineP.PSPD >= 0 && data.lineP.PSPD < 1) || (data.lineT.hasLine && data.lineT.PSPD >= 0 && data.lineT.PSPD < 1)) prots.push('Sistema coordenado de DPS internamente (PSPD < 1)');
+    
+    if (data.projectInfo.notes && data.projectInfo.notes.trim() !== '') {
+      prots.push(`Observação/Medida Adicional: ${data.projectInfo.notes.trim()}`);
+    }
+    
     return prots;
   };
   const dynamicProtections = getActiveProtections(inputData);
@@ -225,27 +230,61 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
       <section className="mb-8" style={{ pageBreakInside: 'avoid' }}>
         <h2 className="text-lg font-bold bg-slate-100 p-2 border-l-4 border-indigo-600 mb-3">3. Diagnóstico e Proteções Adotadas</h2>
         
-        <div className="flex flex-col gap-4">
-          <div className="border border-slate-300 p-4 rounded-lg bg-slate-50">
-            <h3 className="font-bold text-slate-700 mb-2">Cenário Original (Risco Inerente S/ Proteção)</h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-sm">Risco Vida Humana (R1): <span className="font-bold text-red-600">{fmt(baseline.R1)}</span></p>
-                <p className="text-[10px] text-slate-500">Tolerável: {TOLERABLE_RISK_R1.toExponential(0)}</p>
+        <div className="flex flex-col gap-6">
+          {/* CENÁRIO ORIGINAL */}
+          <div className={`border-2 p-5 rounded-lg ${baseline.isTolerable ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50'}`}>
+            <h3 className={`font-bold mb-3 flex items-center gap-2 ${baseline.isTolerable ? 'text-emerald-700' : 'text-red-700'}`}>
+              {baseline.isTolerable ? <CheckCircle className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
+              Cenário Original (Risco Inerente S/ Proteção)
+            </h3>
+            
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className={`border-b pb-2 ${baseline.isTolerable ? 'border-emerald-200' : 'border-red-200'}`}>
+                <p className="text-sm">Risco Vida Humana (R1): <span className={`font-bold ${baseline.R1 <= TOLERABLE_RISK_R1 ? 'text-emerald-600' : 'text-red-600'}`}>{fmt(baseline.R1)}</span></p>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="text-[10px] text-slate-500">Tolerável (RT): {TOLERABLE_RISK_R1.toExponential(2)}</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${baseline.R1 <= TOLERABLE_RISK_R1 ? 'bg-emerald-200 text-emerald-800' : 'bg-red-200 text-red-800'}`}>
+                    {baseline.R1 <= TOLERABLE_RISK_R1 ? 'OK' : 'EXCEDIDO'}
+                  </span>
+                </div>
               </div>
-              <div>
-                <p className="text-sm">Frequência de Danos (F): <span className="font-bold text-red-600">{fmt(baseline.F)}</span></p>
-                <p className="text-[10px] text-slate-500">Tolerável: {baseline.details.FT.toFixed(1)}</p>
+              <div className={`border-b pb-2 ${baseline.isTolerable ? 'border-emerald-200' : 'border-red-200'}`}>
+                <p className="text-sm">Frequência de Danos (F): <span className={`font-bold ${baseline.F <= baseline.details.FT ? 'text-emerald-600' : 'text-red-600'}`}>{fmt(baseline.F)}</span></p>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="text-[10px] text-slate-500">Tolerável (FT): {baseline.details.FT.toFixed(1)}</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${baseline.F <= baseline.details.FT ? 'bg-emerald-200 text-emerald-800' : 'bg-red-200 text-red-800'}`}>
+                    {baseline.F <= baseline.details.FT ? 'OK' : 'EXCEDIDO'}
+                  </span>
+                </div>
               </div>
+            </div>
+
+            <div className="bg-white/60 p-3 rounded border border-slate-200">
+              <h4 className="text-xs font-bold text-slate-700 uppercase mb-2">Diagnóstico Inicial</h4>
+              <ul className="space-y-1.5">
+                {baseline.messages.filter(m => !m.startsWith('💡')).map((msg, i) => (
+                  <li key={i} className="text-[11px] text-slate-700 leading-snug flex gap-1.5 items-start">
+                    <span className="shrink-0 mt-0.5">
+                      {msg.startsWith('✅') ? '✅' : msg.startsWith('🔴') ? '🔴' : msg.startsWith('⚠️') ? '⚠️' : '💡'}
+                    </span>
+                    <span>{msg.replace(/^(✅|🔴|⚠️|💡)\s*/, '')}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="mt-4 text-sm font-black uppercase text-center w-full">
+               {baseline.isTolerable ? <span className="text-emerald-600">SPDA NÃO EXIGIDO INICIALMENTE</span> : <span className="text-red-600">⚠️ SPDA / MEDIDAS DE PROTEÇÃO REQUERIDAS</span>}
             </div>
           </div>
 
+          {/* SETA E MEDIDAS */}
           <div className="border-l-2 border-dashed border-slate-400 ml-8 pl-4 py-2">
             <h3 className="font-bold text-emerald-600 text-sm mb-2">⬇ Medidas de Proteção Aplicadas na Estrutura</h3>
             {dynamicProtections.length === 0 ? (
               <p className="text-xs text-slate-500 italic">Nenhuma medida de proteção foi configurada ou exigida.</p>
             ) : (
-              <ul className="list-disc ml-4 text-xs space-y-1">
+              <ul className="list-disc ml-4 text-xs space-y-1.5">
                 {dynamicProtections.map((m, i) => (
                   <li key={i}><span className="font-bold text-slate-800">{m}</span></li>
                 ))}
@@ -253,22 +292,49 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
             )}
           </div>
 
-          <div className={`border-2 p-4 rounded-lg ${isProtected ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50'}`}>
-            <h3 className={`font-bold mb-2 flex items-center gap-2 ${isProtected ? 'text-emerald-700' : 'text-red-700'}`}>
+          {/* CENÁRIO FINAL */}
+          <div className={`border-2 p-5 rounded-lg ${isProtected ? 'border-emerald-500 bg-emerald-50' : 'border-red-500 bg-red-50'}`}>
+            <h3 className={`font-bold mb-3 flex items-center gap-2 ${isProtected ? 'text-emerald-700' : 'text-red-700'}`}>
               {isProtected ? <CheckCircle className="w-5 h-5" /> : <AlertTriangle className="w-5 h-5" />}
               Cenário Final (Risco Residual)
             </h3>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <p className="text-sm">Risco Vida Humana (R1): <span className="font-bold">{fmt(finalResult.R1)}</span></p>
-                <p className="text-[10px] text-slate-500">Tolerável: {TOLERABLE_RISK_R1.toExponential(0)}</p>
+            
+            <div className="grid grid-cols-2 gap-4 mb-4">
+              <div className={`border-b pb-2 ${isProtected ? 'border-emerald-200' : 'border-red-200'}`}>
+                <p className="text-sm">Risco Vida Humana (R1): <span className={`font-bold ${finalResult.R1 <= TOLERABLE_RISK_R1 ? 'text-emerald-600' : 'text-red-600'}`}>{fmt(finalResult.R1)}</span></p>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="text-[10px] text-slate-500">Tolerável (RT): {TOLERABLE_RISK_R1.toExponential(2)}</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${finalResult.R1 <= TOLERABLE_RISK_R1 ? 'bg-emerald-200 text-emerald-800' : 'bg-red-200 text-red-800'}`}>
+                    {finalResult.R1 <= TOLERABLE_RISK_R1 ? 'OK' : 'EXCEDIDO'}
+                  </span>
+                </div>
               </div>
-              <div>
-                <p className="text-sm">Frequência de Danos (F): <span className="font-bold">{fmt(finalResult.F)}</span></p>
-                <p className="text-[10px] text-slate-500">Tolerável: {finalResult.details.FT.toFixed(1)}</p>
+              <div className={`border-b pb-2 ${isProtected ? 'border-emerald-200' : 'border-red-200'}`}>
+                <p className="text-sm">Frequência de Danos (F): <span className={`font-bold ${finalResult.F <= finalResult.details.FT ? 'text-emerald-600' : 'text-red-600'}`}>{fmt(finalResult.F)}</span></p>
+                <div className="flex justify-between items-center mt-1">
+                  <span className="text-[10px] text-slate-500">Tolerável (FT): {finalResult.details.FT.toFixed(1)}</span>
+                  <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${finalResult.F <= finalResult.details.FT ? 'bg-emerald-200 text-emerald-800' : 'bg-red-200 text-red-800'}`}>
+                    {finalResult.F <= finalResult.details.FT ? 'OK' : 'EXCEDIDO'}
+                  </span>
+                </div>
               </div>
             </div>
-            <div className="mt-3 text-lg font-black uppercase text-center w-full">
+
+            <div className={`bg-white/60 p-3 rounded border ${isProtected ? 'border-emerald-100' : 'border-red-100'}`}>
+              <h4 className="text-xs font-bold text-slate-700 uppercase mb-2">Diagnóstico Final</h4>
+              <ul className="space-y-1.5">
+                {finalResult.messages.filter(m => !m.startsWith('💡')).map((msg, i) => (
+                  <li key={i} className="text-[11px] text-slate-700 leading-snug flex gap-1.5 items-start">
+                    <span className="shrink-0 mt-0.5">
+                      {msg.startsWith('✅') ? '✅' : msg.startsWith('🔴') ? '🔴' : msg.startsWith('⚠️') ? '⚠️' : '💡'}
+                    </span>
+                    <span>{msg.replace(/^(✅|🔴|⚠️|💡)\s*/, '')}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            
+            <div className="mt-4 text-lg font-black uppercase text-center w-full">
                Resultado Normativo: {isProtected ? <span className="text-emerald-600">PROTEÇÃO NÃO EXIGIDA (APROVADO)</span> : <span className="text-red-600">SPDA/PROTEÇÃO REQUERIDO (REPROVADO)</span>}
             </div>
           </div>
@@ -317,7 +383,7 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
       </section>
 
       {/* MEMÓRIA DE CÁLCULO NORMATIVA */}
-      <section className="mb-8" style={{ pageBreakBefore: 'always' }}>
+      <section className="mb-8">
         <h2 className="text-lg font-bold bg-slate-100 p-2 border-l-4 border-indigo-600 mb-3">5. Memória de Cálculo Analítica (NBR 5419-2:2026)</h2>
         <p className="text-xs text-slate-600 mb-4">Esta seção detalha os parâmetros e parcelas de probabilidade e perdas que culminam nos valores finais, permitindo a rastreabilidade conforme a norma.</p>
 

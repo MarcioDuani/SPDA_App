@@ -94,7 +94,7 @@ const Sel = ({ name, value, onChange, options, hasError, isSimulated }: {
   );
 };
 
-const Num = ({ value, onChange, placeholder = '0', min = 0, max, step = '0.1', hasError }: {
+const Num = ({ value, onChange, placeholder = '0', min = 0, max, step = 'any', hasError }: {
   value: number | string; onChange: (v: number) => void;
   placeholder?: string; min?: number; max?: number; step?: string;
   hasError?: boolean;
