@@ -77,27 +77,38 @@ const Label = ({ children }: { children: React.ReactNode }) => (
   <label className="text-[10px] font-semibold text-slate-400 uppercase tracking-wide block mb-1">{children}</label>
 );
 
-const Sel = ({ name, value, onChange, options }: {
+const Sel = ({ name, value, onChange, options, hasError, isSimulated }: {
   name: string; value: number | string;
   onChange: (e: React.ChangeEvent<HTMLSelectElement>) => void;
   options: { label: string; value: number | string }[];
-}) => (
-  <select name={name} value={value} onChange={onChange}
-    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white focus:ring-1 focus:ring-blue-500 outline-none">
-    {options.map((o, i) => <option key={i} value={o.value}>{o.label}</option>)}
-  </select>
-);
+  hasError?: boolean; isSimulated?: boolean;
+}) => {
+  let base = "w-full border rounded-md px-2.5 py-1.5 text-xs outline-none transition-colors ";
+  if (hasError) base += "bg-red-950/40 border-red-500 text-red-100 ring-1 ring-red-500 ";
+  else if (isSimulated) base += "bg-emerald-950/40 border-emerald-500 text-emerald-100 ring-1 ring-emerald-500 ";
+  else base += "bg-slate-900 border-slate-600 text-white focus:ring-1 focus:ring-blue-500 ";
+  return (
+    <select name={name} value={value} onChange={onChange} className={base}>
+      {options.map((o, i) => <option key={i} value={o.value}>{o.label}</option>)}
+    </select>
+  );
+};
 
-const Num = ({ value, onChange, placeholder = '0', min = 0, max, step = '0.1' }: {
+const Num = ({ value, onChange, placeholder = '0', min = 0, max, step = '0.1', hasError }: {
   value: number | string; onChange: (v: number) => void;
   placeholder?: string; min?: number; max?: number; step?: string;
-}) => (
-  <input type="number" min={min} max={max} step={step}
-    value={value || ''}
-    placeholder={placeholder}
-    onChange={e => onChange(parseFloat(e.target.value) || 0)}
-    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-blue-500 placeholder-slate-600" />
-);
+  hasError?: boolean;
+}) => {
+  let base = "w-full border rounded-md px-2.5 py-1.5 text-xs outline-none transition-colors ";
+  if (hasError) base += "bg-red-950/40 border-red-500 text-red-100 ring-1 ring-red-500 placeholder-red-400/50 ";
+  else base += "bg-slate-900 border-slate-600 text-white focus:ring-1 focus:ring-blue-500 placeholder-slate-600 ";
+  return (
+    <input type="number" min={min} max={max} step={step}
+      value={value || ''} placeholder={placeholder}
+      onChange={e => onChange(parseFloat(e.target.value) || 0)}
+      className={base} />
+  );
+};
 
 const SectionTitle = ({ icon: Icon, color, children }: { icon: React.ElementType; color: string; children: React.ReactNode }) => (
   <div className={`flex items-center gap-2 mb-2 pb-1 border-b border-slate-700/60`}>
@@ -109,10 +120,11 @@ const SectionTitle = ({ icon: Icon, color, children }: { icon: React.ElementType
 // ---------------------
 // Componente principal
 // ---------------------
-export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInputData) => void }) {
+export default function RiskForm({ onCalculate, activeSims = [] }: { onCalculate: (data: RiskInputData) => void, activeSims?: string[] }) {
   const [data, setData] = useState<RiskInputData>(DEFAULT_DATA);
   const [activeTab, setActiveTab] = useState<'estrutura' | 'linhaP' | 'linhaT' | 'zonas' | 'riscos'>('estrutura');
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [showErrors, setShowErrors] = useState(false);
 
   const setStruct = (k: string, v: number | boolean) =>
     setData(p => ({ ...p, structure: { ...p.structure, [k]: v } }));
@@ -143,6 +155,9 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMsg(null);
+    setShowErrors(true);
+    setShowErrors(true);
+    setShowErrors(true);
     if (data.structure.length <= 0) return setErrorMsg('Preencha o comprimento (L) > 0.');
     if (data.structure.width <= 0) return setErrorMsg('Preencha a largura (W) > 0.');
     if (data.structure.height <= 0) return setErrorMsg('Preencha a altura (H) > 0.');
@@ -185,6 +200,8 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
       if (data.lineT.PSPD < 0) return setErrorMsg('Selecione PSPD da Linha de Sinal.');
       if (data.lineT.CLD < 0) return setErrorMsg('Selecione a Blindagem Condutores (CLD) da Linha de Sinal.');
     }
+    setShowErrors(false);
+    setShowErrors(false);
     onCalculate(data);
   };
 
@@ -232,19 +249,19 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
               </div>
               <div>
                 <Label>Comprimento do Trecho (m)</Label>
-                <Num value={lineData.length} onChange={v => setLine('length', v)} min={1} step="1" placeholder="1000" />
+                <Num hasError={showErrors && lineData.length <= 0} value={lineData.length} onChange={v => setLine('length', v)} min={1} step="1" placeholder="1000" />
               </div>
               <div>
                 <Label>Instalação CI — Tab A.2</Label>
-                <Sel name="Ci" value={lineData.Ci} onChange={e => setLine('Ci', parseFloat(e.target.value))} options={CI_OPTIONS} />
+                <Sel hasError={showErrors && lineData.Ci < 0} name="Ci" value={lineData.Ci} onChange={e => setLine('Ci', parseFloat(e.target.value))} options={CI_OPTIONS} />
               </div>
               <div>
                 <Label>Ambiente CE — Tab A.4</Label>
-                <Sel name="Ce" value={lineData.Ce} onChange={e => setLine('Ce', parseFloat(e.target.value))} options={CE_OPTIONS} />
+                <Sel hasError={showErrors && lineData.Ce < 0} name="Ce" value={lineData.Ce} onChange={e => setLine('Ce', parseFloat(e.target.value))} options={CE_OPTIONS} />
               </div>
               <div className="col-span-2">
                 <Label>Tipo de Linha CT — Tab A.3</Label>
-                <Sel name="Ct" value={lineData.Ct} onChange={e => setLine('Ct', parseFloat(e.target.value))} options={CT_OPTIONS} />
+                <Sel hasError={showErrors && lineData.Ct < 0} name="Ct" value={lineData.Ct} onChange={e => setLine('Ct', parseFloat(e.target.value))} options={CT_OPTIONS} />
               </div>
             </div>
           </div>
@@ -255,15 +272,15 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
             <div className="grid grid-cols-2 gap-3">
               <div>
                 <Label>Proteção Choque PTU — Tab B.6</Label>
-                <Sel name="PTU" value={lineData.PTU} onChange={e => setLine('PTU', parseFloat(e.target.value))} options={PTU_OPTIONS} />
+                <Sel hasError={showErrors && lineData.PTU < 0} name="PTU" value={lineData.PTU} onChange={e => setLine('PTU', parseFloat(e.target.value))} options={PTU_OPTIONS} />
               </div>
               <div>
                 <Label>DPS Cl. I Entrada PEB — Tab B.7</Label>
-                <Sel name="PEB" value={lineData.PEB} onChange={e => setLine('PEB', parseFloat(e.target.value))} options={PEB_OPTIONS} />
+                <Sel hasError={showErrors && lineData.PEB < 0} isSimulated={activeSims.includes("dps_i")} name="PEB" value={lineData.PEB} onChange={e => setLine('PEB', parseFloat(e.target.value))} options={PEB_OPTIONS} />
               </div>
               <div>
                 <Label>Tensão Suportável UW (kV)</Label>
-                <Sel name="UW" value={lineData.UW}
+                <Sel hasError={showErrors && lineData.UW < 0} name="UW" value={lineData.UW}
                   onChange={e => setLine('UW', parseFloat(e.target.value))}
                   options={UW_OPTIONS.filter(o => typeof o.value === 'number' && o.value > 0)} />
               </div>
@@ -378,20 +395,20 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
               <div className="grid grid-cols-3 gap-3">
                 <div>
                   <Label>Comprimento L (m)</Label>
-                  <Num value={data.structure.length} onChange={v => setStruct('length', v)} placeholder="20" />
+                  <Num hasError={showErrors && data.structure.length <= 0} value={data.structure.length} onChange={v => setStruct('length', v)} placeholder="20" />
                 </div>
                 <div>
                   <Label>Largura W (m)</Label>
-                  <Num value={data.structure.width} onChange={v => setStruct('width', v)} placeholder="15" />
+                  <Num hasError={showErrors && data.structure.width <= 0} value={data.structure.width} onChange={v => setStruct('width', v)} placeholder="15" />
                 </div>
                 <div>
                   <Label>Altura H (m)</Label>
-                  <Num value={data.structure.height} onChange={v => setStruct('height', v)} placeholder="10" />
+                  <Num hasError={showErrors && data.structure.height <= 0} value={data.structure.height} onChange={v => setStruct('height', v)} placeholder="10" />
                 </div>
               </div>
               <div className="mt-3">
                 <Label>Tipo de Construção rs — Tab C.7</Label>
-                <Sel name="rs" value={data.structure.rs}
+                <Sel hasError={showErrors && data.structure.rs < 0} name="rs" value={data.structure.rs}
                   onChange={e => setStruct('rs', parseFloat(e.target.value))}
                   options={RS_STRUCT_OPTIONS} />
               </div>
@@ -403,13 +420,13 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
               <div className="space-y-3">
                 <div>
                   <Label>Localização Relativa CD — Tab A.1</Label>
-                  <Sel name="Cd" value={data.structure.Cd}
+                  <Sel hasError={showErrors && data.structure.Cd < 0} name="Cd" value={data.structure.Cd}
                     onChange={e => setStruct('Cd', parseFloat(e.target.value))}
                     options={CD_OPTIONS} />
                 </div>
                 <div>
                   <Label>Município — NG (Tabela F.1 — 5.565 municípios)</Label>
-                  <NgSelector value={data.density.ng} onChange={(ng) => setDens('ng', ng)} />
+                  <NgSelector hasError={showErrors && data.density.ng < 0} value={data.density.ng} onChange={(ng) => setDens('ng', ng)} />
                 </div>
               </div>
             </div>
@@ -420,7 +437,7 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label>Total de Pessoas na Estrutura (nt)</Label>
-                  <Num value={data.nt} onChange={v => setData(p => ({ ...p, nt: v }))} min={1} step="1" placeholder="10" />
+                  <Num hasError={showErrors && data.nt <= 0} value={data.nt} onChange={v => setData(p => ({ ...p, nt: v }))} min={1} step="1" placeholder="10" />
                   <p className="text-[9px] text-slate-500 mt-0.5">Compartilhado entre todas as zonas</p>
                 </div>
                 <div className="flex flex-col justify-end">

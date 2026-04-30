@@ -91,9 +91,10 @@ export interface RiskResult {
 // ---------------------
 export function formatNumber(num: number): string {
   if (num === 0) return '0';
-  if (num < 1e-10) return num.toExponential(2);
-  const str = num.toFixed(10);
-  return str.replace(/0+$/, '').replace(/\.$/, '');
+  if (Math.abs(num) < 0.1) {
+    return num.toExponential(2).replace('e', 'x10^').replace('x10^+', 'x10^');
+  }
+  return Number(num.toFixed(2)).toString();
 }
 
 // ---------------------

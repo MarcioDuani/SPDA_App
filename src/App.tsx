@@ -219,7 +219,7 @@ function App() {
 
         {/* Formulário */}
         <div className="flex-1 min-w-0 overflow-hidden">
-          <RiskForm onCalculate={handleCalculate} />
+          <RiskForm onCalculate={handleCalculate} activeSims={activeSims} />
         </div>
 
         {/* Painel de Resultados */}

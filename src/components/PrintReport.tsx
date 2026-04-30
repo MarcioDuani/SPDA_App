@@ -3,6 +3,14 @@ import type { RiskInputData } from '../types/risk';
 import { TOLERABLE_RISK_R1, formatNumber } from '../lib/riskEngine';
 import type { RiskResult } from '../lib/riskEngine';
 import { Zap, AlertTriangle, CheckCircle } from 'lucide-react';
+import {
+  CD_OPTIONS, CI_OPTIONS, CT_OPTIONS, CE_OPTIONS,
+  PTA_OPTIONS, PB_OPTIONS, PSPD_OPTIONS,
+  CLD_CLI_OPTIONS, KS3_OPTIONS, PTU_OPTIONS, PEB_OPTIONS,
+  UW_OPTIONS, RS_OPTIONS, LT_OPTIONS, LF_OPTIONS, LO_OPTIONS,
+  RT_OPTIONS, RP_OPTIONS, RF_OPTIONS, HZ_OPTIONS, RS_STRUCT_OPTIONS,
+  LINE_TYPE_OPTIONS
+} from '../lib/constants';
 
 interface PrintReportProps {
   inputData: RiskInputData;
@@ -16,6 +24,26 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
   const isProtected = finalResult.isTolerable;
 
   const fmt = (n: number | undefined) => n !== undefined ? formatNumber(n) : '0';
+
+  const getL = (options: { value: string | number, label: string }[], val: string | number) => options.find(o => o.value === val)?.label || String(val);
+  const getCLDLabel = (val: number) => {
+    const opt = CLD_CLI_OPTIONS.find(o => o.cld === val);
+    return opt ? opt.label : String(val);
+  };
+
+  const getActiveProtections = (data: RiskInputData) => {
+    const prots: string[] = [];
+    const minPB = Math.min(...data.zones.map(z => z.PB));
+    if (minPB >= 0 && minPB < 1) prots.push(`SPDA Instalado: ${getL(PB_OPTIONS, minPB)}`);
+    if (data.zones.some(z => z.PTA >= 0 && z.PTA < 1)) prots.push('Proteção contra choque elétrico de contato (PTA ativado)');
+    if (data.zones.some(z => z.rt >= 0 && z.rt < 1e-2)) prots.push('Piso com isolação elétrica reduzindo risco de choque (Madeira, asfalto, etc)');
+    if (data.zones.some(z => z.rp >= 0 && z.rp < 1)) prots.push('Medidas ativas de proteção contra incêndio (Extintores, rotas fuga, etc)');
+    if (data.zones.some(z => z.KS3 >= 0 && z.KS3 < 1)) prots.push('Fiação blindada ou em eletrodutos metálicos (KS3 ativado)');
+    if ((data.lineP.hasLine && data.lineP.PEB >= 0 && data.lineP.PEB < 1) || (data.lineT.hasLine && data.lineT.PEB >= 0 && data.lineT.PEB < 1)) prots.push('DPS Classe I na entrada das linhas (PEB < 1)');
+    if (data.zones.some(z => z.PSPD >= 0 && z.PSPD < 1) || (data.lineP.hasLine && data.lineP.PSPD >= 0 && data.lineP.PSPD < 1) || (data.lineT.hasLine && data.lineT.PSPD >= 0 && data.lineT.PSPD < 1)) prots.push('Sistema coordenado de DPS internamente (PSPD < 1)');
+    return prots;
+  };
+  const dynamicProtections = getActiveProtections(inputData);
 
   return (
     <div className="print-container hidden text-black bg-white w-full max-w-none text-sm font-sans" id="print-report">
@@ -48,50 +76,149 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
 
       {/* RESUMO DE ENTRADA */}
       <section className="mb-8">
-        <h2 className="text-lg font-bold bg-slate-100 p-2 border-l-4 border-indigo-600 mb-3">2. Parâmetros da Estrutura (Dados de Entrada)</h2>
-        <div className="grid grid-cols-3 gap-2 text-xs mb-4">
-          <div className="border border-slate-200 p-2 rounded">
-            <p className="font-bold text-slate-600">Geometria (m)</p>
-            <p>Comprimento (L): {inputData.structure.length}</p>
-            <p>Largura (W): {inputData.structure.width}</p>
-            <p>Altura (H): {inputData.structure.height}</p>
-          </div>
-          <div className="border border-slate-200 p-2 rounded">
-            <p className="font-bold text-slate-600">Ambiente (Tabela A.1 / F.1)</p>
-            <p>Densidade (Ng): {inputData.density.ng} raios/km²/ano</p>
-            <p>Localização (Cd): {inputData.structure.Cd}</p>
-          </div>
-          <div className="border border-slate-200 p-2 rounded">
-            <p className="font-bold text-slate-600">Ocupação</p>
-            <p>Pessoas (nt): {inputData.nt}</p>
-            <p>Sist. Crítico: {inputData.isCriticalSystem ? 'Sim (FT=0,1)' : 'Não (FT=1,0)'}</p>
-          </div>
-        </div>
-
-        <table className="w-full text-xs border-collapse border border-slate-300">
+        <h2 className="text-lg font-bold bg-slate-100 p-2 border-l-4 border-indigo-600 mb-3">2. Parâmetros de Cálculo e Proteções Selecionadas</h2>
+        <p className="text-xs text-slate-600 mb-3">Relação completa de variáveis selecionadas no formulário com base nas tabelas da NBR 5419-2:2026.</p>
+        
+        {/* Estrutura */}
+        <h3 className="text-sm font-bold text-slate-700 border-b border-slate-300 pb-1 mb-2">2.1. Estrutura e Ambiente</h3>
+        <table className="w-full text-[10px] border-collapse border border-slate-300 mb-4">
           <thead>
-            <tr className="bg-slate-100">
-              <th className="border border-slate-300 p-1 text-left">Zona</th>
-              <th className="border border-slate-300 p-1">Pessoas (nz)</th>
-              <th className="border border-slate-300 p-1">Horas/ano (tz)</th>
-              <th className="border border-slate-300 p-1">Risco Incêndio (rf)</th>
-              <th className="border border-slate-300 p-1">Piso (rt)</th>
-              <th className="border border-slate-300 p-1">Pânico (hz)</th>
+            <tr className="bg-slate-50">
+              <th className="border border-slate-300 p-1 text-left w-1/4">Parâmetro</th>
+              <th className="border border-slate-300 p-1 text-left w-1/6">Variável</th>
+              <th className="border border-slate-300 p-1 text-left">Valor Descritivo (Tabela NBR)</th>
             </tr>
           </thead>
           <tbody>
-            {inputData.zones.map(z => (
-              <tr key={z.id}>
-                <td className="border border-slate-300 p-1 font-bold">{z.name}</td>
-                <td className="border border-slate-300 p-1 text-center">{z.nz}</td>
-                <td className="border border-slate-300 p-1 text-center">{z.tz}</td>
-                <td className="border border-slate-300 p-1 text-center">{z.rf}</td>
-                <td className="border border-slate-300 p-1 text-center">{z.rt}</td>
-                <td className="border border-slate-300 p-1 text-center">{z.hz}</td>
-              </tr>
-            ))}
+             <tr>
+               <td className="border border-slate-300 p-1">Dimensões (CxLxA)</td>
+               <td className="border border-slate-300 p-1">L, W, H</td>
+               <td className="border border-slate-300 p-1">{inputData.structure.length}m x {inputData.structure.width}m x {inputData.structure.height}m</td>
+             </tr>
+             <tr>
+               <td className="border border-slate-300 p-1">Fator de Localização</td>
+               <td className="border border-slate-300 p-1">Cd</td>
+               <td className="border border-slate-300 p-1">{getL(CD_OPTIONS, inputData.structure.Cd)}</td>
+             </tr>
+             <tr>
+               <td className="border border-slate-300 p-1">Risco de Incêndio da Estrutura</td>
+               <td className="border border-slate-300 p-1">rs</td>
+               <td className="border border-slate-300 p-1">{getL(RS_STRUCT_OPTIONS, inputData.structure.rs)}</td>
+             </tr>
+             <tr>
+               <td className="border border-slate-300 p-1">Densidade de Descargas</td>
+               <td className="border border-slate-300 p-1">Ng</td>
+               <td className="border border-slate-300 p-1">{inputData.density.ng} raios/km²/ano</td>
+             </tr>
+             <tr>
+               <td className="border border-slate-300 p-1">Ocupação Populacional</td>
+               <td className="border border-slate-300 p-1">nt</td>
+               <td className="border border-slate-300 p-1">{inputData.nt} pessoas (Sistema Crítico: {inputData.isCriticalSystem ? 'Sim' : 'Não'})</td>
+             </tr>
           </tbody>
         </table>
+
+        {/* Zonas */}
+        <h3 className="text-sm font-bold text-slate-700 border-b border-slate-300 pb-1 mb-2">2.2. Zonas de Estudo</h3>
+        {inputData.zones.map(z => (
+          <div key={z.id} className="mb-3" style={{ pageBreakInside: 'avoid' }}>
+             <h4 className="font-bold text-xs text-slate-600 mb-1">Zona: {z.name} (Pessoas: {z.nz}, Horas/ano: {z.tz})</h4>
+             <table className="w-full text-[10px] border-collapse border border-slate-300">
+                <tbody>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Piso (rt)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(RT_OPTIONS, z.rt)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Proteção Fogo (rp)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(RP_OPTIONS, z.rp)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Risco Fogo (rf)</td>
+                    <td className="border border-slate-300 p-1">{getL(RF_OPTIONS, z.rf)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Perigo Especial (hz)</td>
+                    <td className="border border-slate-300 p-1">{getL(HZ_OPTIONS, z.hz)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Perda Incêndio (LF)</td>
+                    <td className="border border-slate-300 p-1">{getL(LF_OPTIONS, z.LF)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Perda Sistemas (LO)</td>
+                    <td className="border border-slate-300 p-1">{getL(LO_OPTIONS, z.LO)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Proteção Choque (PTA)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PTA_OPTIONS, z.PTA)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Nível SPDA (PB)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PB_OPTIONS, z.PB)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">DPS Coord. (PSPD)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PSPD_OPTIONS, z.PSPD)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Fiação Int. (KS3)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(KS3_OPTIONS, z.KS3)}</td>
+                  </tr>
+                </tbody>
+             </table>
+          </div>
+        ))}
+
+        {/* Linhas */}
+        <h3 className="text-sm font-bold text-slate-700 border-b border-slate-300 pb-1 mb-2 mt-4">2.3. Linhas Conectadas</h3>
+        {!inputData.lineP.hasLine && !inputData.lineT.hasLine && <p className="text-xs text-slate-500 italic">Nenhuma linha conectada à estrutura.</p>}
+        
+        {inputData.lineP.hasLine && (
+          <div className="mb-3" style={{ pageBreakInside: 'avoid' }}>
+             <h4 className="font-bold text-xs text-slate-600 mb-1">Linha de Energia (Comprimento: {inputData.lineP.length}m)</h4>
+             <table className="w-full text-[10px] border-collapse border border-slate-300">
+                <tbody>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Instalação (Ci)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(CI_OPTIONS, inputData.lineP.Ci)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Ambiente (Ce)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(CE_OPTIONS, inputData.lineP.Ce)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Tipo Linha (Ct)</td>
+                    <td className="border border-slate-300 p-1">{getL(CT_OPTIONS, inputData.lineP.Ct)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Cabo Blindado (CLD)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getCLDLabel(inputData.lineP.CLD)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Blindagem (PTU)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PTU_OPTIONS, inputData.lineP.PTU)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">DPS Entrada (PEB)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PEB_OPTIONS, inputData.lineP.PEB)}</td>
+                  </tr>
+                </tbody>
+             </table>
+          </div>
+        )}
+
+        {inputData.lineT.hasLine && (
+          <div className="mb-3" style={{ pageBreakInside: 'avoid' }}>
+             <h4 className="font-bold text-xs text-slate-600 mb-1">Linha de Sinal/Telecom (Comprimento: {inputData.lineT.length}m)</h4>
+             <table className="w-full text-[10px] border-collapse border border-slate-300">
+                <tbody>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Instalação (Ci)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(CI_OPTIONS, inputData.lineT.Ci)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold w-1/4">Ambiente (Ce)</td>
+                    <td className="border border-slate-300 p-1 w-1/4">{getL(CE_OPTIONS, inputData.lineT.Ce)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Tipo Linha (Ct)</td>
+                    <td className="border border-slate-300 p-1">{getL(CT_OPTIONS, inputData.lineT.Ct)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Cabo Blindado (CLD)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getCLDLabel(inputData.lineT.CLD)}</td>
+                  </tr>
+                  <tr>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">Blindagem (PTU)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PTU_OPTIONS, inputData.lineT.PTU)}</td>
+                    <td className="border border-slate-300 p-1 bg-slate-50 font-bold">DPS Entrada (PEB)</td>
+                    <td className="border border-slate-300 p-1 text-emerald-700">{getL(PEB_OPTIONS, inputData.lineT.PEB)}</td>
+                  </tr>
+                </tbody>
+             </table>
+          </div>
+        )}
       </section>
 
       {/* CENÁRIO BASE E MEDIDAS */}
@@ -114,13 +241,13 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
           </div>
 
           <div className="border-l-2 border-dashed border-slate-400 ml-8 pl-4 py-2">
-            <h3 className="font-bold text-emerald-600 text-sm mb-2">⬇ Medidas de Proteção Aplicadas</h3>
-            {appliedMeasures.length === 0 ? (
-              <p className="text-xs text-slate-500 italic">Nenhuma medida adicional simulada.</p>
+            <h3 className="font-bold text-emerald-600 text-sm mb-2">⬇ Medidas de Proteção Aplicadas na Estrutura</h3>
+            {dynamicProtections.length === 0 ? (
+              <p className="text-xs text-slate-500 italic">Nenhuma medida de proteção foi configurada ou exigida.</p>
             ) : (
               <ul className="list-disc ml-4 text-xs space-y-1">
-                {appliedMeasures.map((m, i) => (
-                  <li key={i}><span className="font-bold">{m.label}</span> — {m.desc}</li>
+                {dynamicProtections.map((m, i) => (
+                  <li key={i}><span className="font-bold text-slate-800">{m}</span></li>
                 ))}
               </ul>
             )}
@@ -254,7 +381,7 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
 
           <ul className="list-disc ml-5 space-y-3 mb-4">
             <li>
-              <strong>Áreas de Exposição e Eventos Perigosos (AD, AM, ND, NM):</strong> O cálculo da área de exposição da estrutura (AD = {finalResult.details.AD.toFixed(2)} m²) obedece à Equação A.1 da norma. A área de entorno (AM = {finalResult.details.AM.toFixed(2)} m²) foi validada pela Equação A.6. O índice de densidade de descargas atmosféricas (Ng) resultou na estimativa anual de eventos perigosos diretos (ND = {finalResult.details.ND.toExponential(2).replace('e','x10^')}) e indiretos (NM = {finalResult.details.NM.toFixed(2)}).
+              <strong>Áreas de Exposição e Eventos Perigosos (AD, AM, ND, NM):</strong> O cálculo da área de exposição da estrutura (AD = {fmt(finalResult.details.AD)} m²) obedece à Equação A.1 da norma. A área de entorno (AM = {fmt(finalResult.details.AM)} m²) foi validada pela Equação A.6. O índice de densidade de descargas atmosféricas (Ng) resultou na estimativa anual de eventos perigosos diretos (ND = {fmt(finalResult.details.ND)}) e indiretos (NM = {fmt(finalResult.details.NM)}).
             </li>
             <li>
               <strong>Acurácia nas Perdas e Componentes de Risco Humano (R1):</strong> A avaliação analítica demonstra coerência normativa. 
@@ -264,10 +391,10 @@ export default function PrintReport({ inputData, baseline, finalResult, appliedM
               A estimativa da perda humana (LA) seguiu a Equação C.1, relacionando dados de resistividade superficial do piso, taxa de ocupação populacional e o tempo de permanência nas zonas.
             </li>
             <li>
-              <strong>Frequência de Danos (F):</strong> O perfil da edificação enquadrou-se adequadamente no limite de tolerância de FT = {finalResult.details.FT} falhas por ano. 
+              <strong>Frequência de Danos (F):</strong> O perfil da edificação enquadrou-se adequadamente no limite de tolerância de FT = {fmt(finalResult.details.FT)} falhas por ano. 
               {baseline.F > finalResult.details.FT && isProtected ? 
-                ` A adoção das medidas mitigadoras reduziu o cenário inerente (F = ${baseline.F.toExponential(2).replace('e','x10^')}) para níveis seguros no cenário residual (F = ${finalResult.F.toExponential(2).replace('e','x10^')}), validando` : 
-                ` A avaliação do cenário final (F = ${finalResult.F.toExponential(2).replace('e','x10^')}) demonstra que o risco inerente (F = ${baseline.F.toExponential(2).replace('e','x10^')}) atende diretamente o limite, validando`} a somatória das componentes de falha (F = FB + FC + FM + FV + FW + FZ).
+                ` A adoção das medidas mitigadoras reduziu o cenário inerente (F = ${fmt(baseline.F)}) para níveis seguros no cenário residual (F = ${fmt(finalResult.F)}), validando` : 
+                ` A avaliação do cenário final (F = ${fmt(finalResult.F)}) demonstra que o risco inerente (F = ${fmt(baseline.F)}) atende diretamente o limite, validando`} a somatória das componentes de falha (F = FB + FC + FM + FV + FW + FZ).
             </li>
           </ul>
 
