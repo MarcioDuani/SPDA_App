@@ -7,24 +7,48 @@ import { Zap, AlertTriangle, CheckCircle, Calculator, Activity, Layers, BarChart
 import type { RiskComponents, FreqComponents } from './lib/riskEngine';
 import PrintReport from './components/PrintReport';
 
-type SimMeasureId = 'spda_iii' | 'spda_ii' | 'spda_i' | 'dps_i' | 'piso' | 'dps_interno' | 'blindagem_5m';
+type SimMeasureId =
+  | 'spda_iv' | 'spda_iii' | 'spda_ii' | 'spda_i'
+  | 'dps_i_np1' | 'dps_i' | 'dps_interno_np1' | 'dps_interno'
+  | 'piso_asfalto' | 'piso'
+  | 'fiacao_blindada'
+  | 'alerta_pta'
+  | 'protecao_fogo'
+  | 'blindagem_5m' | 'blindagem_1m'
+  | 'cabo_blindado_linha';
 
 interface SimMeasureDef {
   id: SimMeasureId;
   label: string;
   desc: string;
   icon: string;
+  category: 'spda' | 'dps' | 'choque' | 'eletromagnetico' | 'fogo' | 'linha';
+  priority: number; // 1=mais barato/simples, 5=mais caro/complexo
   apply: (data: RiskInputData) => RiskInputData;
 }
 
 const SIM_MEASURES: SimMeasureDef[] = [
-  { id: 'spda_iii', label: 'SPDA NP III', desc: 'PB = 0,1', icon: '🛡️', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.1 })) }) },
-  { id: 'spda_ii', label: 'SPDA NP II', desc: 'PB = 0,05', icon: '🛡️', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.05 })) }) },
-  { id: 'spda_i', label: 'SPDA NP I', desc: 'PB = 0,02', icon: '🛡️', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.02 })) }) },
-  { id: 'piso', label: 'Piso Isolante', desc: 'rt = 10⁻⁴', icon: '🏗️', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, rt: z.hasExplosionRisk ? z.rt : 0.0001 })) }) },
-  { id: 'dps_i', label: 'DPS Classe I', desc: 'PEB = 0,05', icon: '⚡', apply: d => ({ ...d, lineP: { ...d.lineP, PEB: 0.05 }, lineT: { ...d.lineT, PEB: 0.05 } }) },
-  { id: 'dps_interno', label: 'DPS Interno', desc: 'PSPD = 0,05', icon: '🔌', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PSPD: 0.05 })) }) },
-  { id: 'blindagem_5m', label: 'Blindagem', desc: 'Malha 5m', icon: '🕸️', apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, KS1: 0.6, KS2: 0.6 })) }) },
+  // ── CHOQUE / CONTATO (RA) ─────────────────────────────────
+  { id: 'alerta_pta',        label: 'Avisos / Restrição de Acesso', desc: 'PTA = 0,1 (Tab. B.1)', icon: '⚠️', category: 'choque',        priority: 1, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PTA: 0.1 })) }) },
+  { id: 'piso',              label: 'Piso Isolante (brita/carpete)', desc: 'rt = 10⁻⁴ (Tab. C.3)', icon: '🏗️', category: 'choque',        priority: 2, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, rt: z.hasExplosionRisk ? z.rt : 0.0001 })) }) },
+  { id: 'piso_asfalto',      label: 'Piso Alt. Isolante (asfalto)', desc: 'rt = 10⁻⁵ (Tab. C.3)', icon: '🏗️', category: 'choque',        priority: 3, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, rt: z.hasExplosionRisk ? z.rt : 0.00001 })) }) },
+  // ── PROTEÇÃO CONTRA INCÊNDIO (RB / FV) ───────────────────
+  { id: 'protecao_fogo',     label: 'Prot. Incêndio (Extintor/Alarme)', desc: 'rp = 0,2 (Tab. C.4)', icon: '🧯', category: 'fogo',           priority: 1, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, rp: Math.min(z.rp, 0.2) })) }) },
+  // ── SPDA EXTERNO (RB / FB) ────────────────────────────────
+  { id: 'spda_iv',           label: 'SPDA Nível IV',   desc: 'PB = 0,20 (Tab. B.2)', icon: '🛡️', category: 'spda',           priority: 2, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.20 })) }) },
+  { id: 'spda_iii',          label: 'SPDA Nível III',  desc: 'PB = 0,10 (Tab. B.2)', icon: '🛡️', category: 'spda',           priority: 3, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.10 })) }) },
+  { id: 'spda_ii',           label: 'SPDA Nível II',   desc: 'PB = 0,05 (Tab. B.2)', icon: '🛡️', category: 'spda',           priority: 4, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.05 })) }) },
+  { id: 'spda_i',            label: 'SPDA Nível I',    desc: 'PB = 0,02 (Tab. B.2)', icon: '🛡️', category: 'spda',           priority: 5, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PB: 0.02 })) }) },
+  // ── DPS LINHA / ENTRADA (RU / RV) ────────────────────────
+  { id: 'dps_i',             label: 'DPS Classe I (Linha)',    desc: 'PEB = 0,05 (Tab. B.6)', icon: '⚡', category: 'linha',          priority: 2, apply: d => ({ ...d, lineP: { ...d.lineP, PEB: 0.05 }, lineT: { ...d.lineT, PEB: 0.05 } }) },
+  { id: 'dps_i_np1',         label: 'DPS Cl. I NP I (Linha)',  desc: 'PEB = 0,01 (Tab. B.6)', icon: '⚡', category: 'linha',          priority: 3, apply: d => ({ ...d, lineP: { ...d.lineP, PEB: 0.01 }, lineT: { ...d.lineT, PEB: 0.01 } }) },
+  { id: 'cabo_blindado_linha',label: 'Cabo Blindado na Linha', desc: 'CLD = 0,6 (Tab. B.4)', icon: '🔗', category: 'linha',          priority: 2, apply: d => ({ ...d, lineP: { ...d.lineP, CLD: 0.6, CLI: 0.6 }, lineT: { ...d.lineT, CLD: 0.6, CLI: 0.6 } }) },
+  // ── CAMPO ELETROMAGNÉTICO INTERNO (RM / FM) ───────────────
+  { id: 'dps_interno',       label: 'DPS Coordenado Interno',     desc: 'PSPD = 0,05 (Tab. B.3)', icon: '🔌', category: 'eletromagnetico', priority: 2, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PSPD: 0.05 })) }) },
+  { id: 'dps_interno_np1',   label: 'DPS Int. NP I (Coordenado)', desc: 'PSPD = 0,01 (Tab. B.3)', icon: '🔌', category: 'eletromagnetico', priority: 3, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, PSPD: 0.01 })) }) },
+  { id: 'fiacao_blindada',   label: 'Fiação Blindada / Eletroduto', desc: 'KS3 = 0,1 (Tab. B.5)', icon: '🕸️', category: 'eletromagnetico', priority: 2, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, KS3: 0.1 })) }) },
+  { id: 'blindagem_5m',      label: 'Malha de Blindagem 5×5m',    desc: 'KS1/KS2 = 0,6 (Tab. B.5)', icon: '🕸️', category: 'eletromagnetico', priority: 3, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, KS1: 0.6, KS2: 0.6 })) }) },
+  { id: 'blindagem_1m',      label: 'Malha de Blindagem 1×1m',    desc: 'KS1/KS2 = 0,1 (Tab. B.5)', icon: '🕸️', category: 'eletromagnetico', priority: 4, apply: d => ({ ...d, zones: d.zones.map(z => ({ ...z, KS1: 0.1, KS2: 0.1 })) }) },
 ];
 
 function App() {
@@ -82,17 +106,93 @@ function App() {
     });
   }, [activeSims]);
 
-  const getSuggestions = (disp: RiskResult) => {
-    const s = new Set<SimMeasureId>();
-    if (disp.components.RB > disp.R1 * 0.3) s.add('spda_iii');
-    if (disp.freqComponents.FM > disp.F * 0.3 || disp.components.RM > disp.R1 * 0.3) {
-      s.add('blindagem_5m'); s.add('dps_interno');
+  // Motor de Diagnóstico Inteligente: analisa o componente dominante e o contexto
+  // atual do formulário para sugerir a medida mais eficaz e progressiva.
+  const getSuggestions = (disp: RiskResult, input: RiskInputData | null): { id: SimMeasureId; reason: string }[] => {
+    if (!input) return [];
+    const suggestions: { id: SimMeasureId; reason: string; priority: number }[] = [];
+    const R1 = disp.R1;
+    const F  = disp.F;
+    const c  = disp.components;
+    const f  = disp.freqComponents;
+    const currentPB   = Math.min(...input.zones.map(z => z.PB));
+    const currentPSPD = Math.min(...input.zones.map(z => z.PSPD));
+    const currentKS3  = Math.min(...input.zones.map(z => z.KS3));
+    const currentPTA  = Math.min(...input.zones.map(z => z.PTA));
+    const currentRp   = Math.min(...input.zones.map(z => z.rp));
+    const currentRt   = Math.min(...input.zones.map(z => z.rt));
+    const hasLines    = input.lineP.hasLine || input.lineT.hasLine;
+    const currentPEB  = hasLines ? Math.min(
+      input.lineP.hasLine ? input.lineP.PEB : 1,
+      input.lineT.hasLine ? input.lineT.PEB : 1,
+    ) : 1;
+
+    // ── Vilão: RB / FB (Dano Físico / Fogo por descarga direta) ──
+    if (c.RB > R1 * 0.2 || f.FB > F * 0.2) {
+      if (currentRp > 0.2)
+        suggestions.push({ id: 'protecao_fogo', reason: 'RB dominante: extintores/alarme reduzem dano de incêndio', priority: 1 });
+      if (currentPB >= 1)
+        suggestions.push({ id: 'spda_iv', reason: 'RB dominante: SPDA NP IV é a primeira linha de defesa', priority: 2 });
+      else if (currentPB >= 0.2)
+        suggestions.push({ id: 'spda_iii', reason: 'Escalonamento progressivo: evoluir para SPDA NP III', priority: 2 });
+      else if (currentPB >= 0.1)
+        suggestions.push({ id: 'spda_ii', reason: 'Escalonamento progressivo: evoluir para SPDA NP II', priority: 2 });
+      else if (currentPB >= 0.05)
+        suggestions.push({ id: 'spda_i', reason: 'Escalonamento progressivo: evoluir para SPDA NP I (máximo)', priority: 2 });
     }
-    if (disp.components.RV > disp.R1 * 0.2 || disp.components.RU > disp.R1 * 0.2) s.add('dps_i');
-    if (disp.components.RA > disp.R1 * 0.1) s.add('piso');
-    return s;
+
+    // ── Vilão: RM / FM (Campo Eletromagnético / Descarga Próxima) ──
+    if (c.RM > R1 * 0.2 || f.FM > F * 0.2) {
+      // Prioridade 1: DPS coordenado interno (mais barato e acessível que blindagem estrutural)
+      if (currentPSPD >= 1)
+        suggestions.push({ id: 'dps_interno', reason: 'RM dominante: DPS coordenado é a medida mais acessível contra surtos induzidos', priority: 1 });
+      else if (currentPSPD >= 0.05)
+        suggestions.push({ id: 'dps_interno_np1', reason: 'Escalonamento: DPS interno NP I para maior proteção eletromagnética', priority: 2 });
+      // Prioridade 2: Fiação blindada (obras internas viáveis)
+      if (currentKS3 >= 1)
+        suggestions.push({ id: 'fiacao_blindada', reason: 'RM alto: eletrodutos metálicos aterrados blindam a fiação interna contra indução', priority: 2 });
+      // Prioridade 3: Malha de blindagem (obra civil mais complexa)
+      if (currentKS3 < 1 && currentPSPD < 1 && input.zones.some(z => z.KS1 >= 1))
+        suggestions.push({ id: 'blindagem_5m', reason: 'Complementar: malha de aterramento/blindagem espacial reduz campo EM', priority: 3 });
+      else if (input.zones.some(z => z.KS1 > 0.1 && z.KS1 < 0.6))
+        suggestions.push({ id: 'blindagem_1m', reason: 'Malha 1×1m oferece proteção eletromagnética superior à malha de 5×5m', priority: 4 });
+    }
+
+    // ── Vilão: RA (Choque elétrico direto na estrutura) ──
+    if (c.RA > R1 * 0.1) {
+      if (currentPTA >= 1)
+        suggestions.push({ id: 'alerta_pta', reason: 'RA ativo: avisos de restrição de acesso reduzem risco de choque', priority: 1 });
+      if (currentRt >= 0.01)
+        suggestions.push({ id: 'piso', reason: 'RA alto: piso isolante (brita/carpete) reduz tensão de passo/toque', priority: 2 });
+      else if (currentRt >= 0.0001)
+        suggestions.push({ id: 'piso_asfalto', reason: 'Escalonamento: asfalto/linóleo oferece isolação superior', priority: 3 });
+    }
+
+    // ── Vilão: RU / RV (Via Linha de Energia/Sinal) ──
+    if ((c.RU + c.RV) > R1 * 0.15 && hasLines) {
+      if (currentPEB >= 1)
+        suggestions.push({ id: 'dps_i', reason: 'RU/RV dominante: DPS Classe I na entrada da linha é prioritário', priority: 1 });
+      else if (currentPEB >= 0.05)
+        suggestions.push({ id: 'dps_i_np1', reason: 'Escalonamento: DPS Classe I NP I oferece proteção superior', priority: 2 });
+      // Nota: cabo blindado NÃO é sugerido automaticamente (não aplicável para residências com linha da concessionária)
+    }
+
+    // ── Risco Global Elevado: nenhuma medida instalada ──
+    if (!disp.isTolerable && currentPB >= 1 && currentPSPD >= 1 && currentPEB >= 1) {
+      if (!suggestions.find(s => s.id === 'spda_iv'))
+        suggestions.push({ id: 'spda_iv', reason: 'Risco elevado sem proteções: comece pelo SPDA NP IV', priority: 1 });
+      if (hasLines && !suggestions.find(s => s.id === 'dps_i'))
+        suggestions.push({ id: 'dps_i', reason: 'Risco elevado: DPS de linha é medida fundamental', priority: 1 });
+    }
+
+    // Ordenar por prioridade e remover cards já ativos
+    return suggestions
+      .sort((a, b) => a.priority - b.priority)
+      .filter(s => !activeSims.includes(s.id))
+      .slice(0, 8); // Limite de 8 sugestões para não sobrecarregar a UI
   };
-  const suggestions = displayed ? getSuggestions(displayed) : new Set<SimMeasureId>();
+  const suggestions = (displayed && lastInput) ? getSuggestions(displayed, lastInput) : [];
+  const suggestedIds = new Set(suggestions.map(s => s.id));
 
   // Gráfico de barras horizontais para componentes de risco
   const BarChart = ({ title, items, total, icon }: {
@@ -388,26 +488,81 @@ function App() {
                     </div>
                   )}
 
-                  {/* Sugestões e Botões */}
-                  <div className="grid grid-cols-2 gap-1.5">
-                    {SIM_MEASURES.filter(m => !activeSims.includes(m.id)).map(m => {
-                      const isSuggested = suggestions.has(m.id);
-                      return (
+                  {/* Sugestões Prioritárias */}
+                  {suggestions.length > 0 && (
+                    <div className="mb-3">
+                      <p className="text-[9px] text-amber-400/70 uppercase font-bold mb-1.5 flex items-center gap-1">
+                        <Lightbulb className="w-2.5 h-2.5" /> Recomendadas pelo Motor de Diagnóstico
+                      </p>
+                      <div className="grid grid-cols-2 gap-1.5">
+                        {suggestions.map(({ id, reason }) => {
+                          const m = SIM_MEASURES.find(x => x.id === id)!;
+                          return (
+                            <button key={id} type="button" onClick={() => {
+                              let next = [...activeSims];
+                              if (m.id.startsWith('spda_')) next = next.filter(x => !x.startsWith('spda_'));
+                              if (m.id.startsWith('piso')) next = next.filter(x => !x.startsWith('piso'));
+                              if (m.id.startsWith('dps_interno')) next = next.filter(x => x !== 'dps_interno' && x !== 'dps_interno_np1');
+                              if (m.id.startsWith('dps_i') && !m.id.startsWith('dps_interno')) next = next.filter(x => x === 'dps_i' || x === 'dps_i_np1' ? false : true);
+                              setActiveSims([...next, m.id]);
+                              setShowBaseline(false);
+                            }} className="flex flex-col text-left p-1.5 rounded border bg-amber-950/25 border-amber-500/40 hover:bg-amber-900/35 hover:border-amber-400 transition-all">
+                              <div className="flex justify-between items-center w-full">
+                                <span className="text-[10px] font-bold text-amber-200 leading-tight">{m.icon} {m.label}</span>
+                                <span className="text-[8px] bg-amber-500/25 text-amber-400 px-1 rounded-full font-bold shrink-0 ml-1">P{m.priority}</span>
+                              </div>
+                              <span className="text-[9px] text-slate-500 mt-0.5">{m.desc}</span>
+                              <span className="text-[8px] text-amber-400/60 mt-0.5 italic leading-tight">↳ {reason}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Todas as Medidas (Explorar) */}
+                  {suggestions.length > 0 && (
+                    <details className="mt-1">
+                      <summary className="text-[9px] text-slate-500 hover:text-slate-300 cursor-pointer select-none transition-colors">
+                        ▸ Explorar todas as medidas disponíveis
+                      </summary>
+                      <div className="grid grid-cols-2 gap-1.5 mt-2">
+                        {SIM_MEASURES.filter(m => !activeSims.includes(m.id) && !suggestedIds.has(m.id)).map(m => (
+                          <button key={m.id} type="button" onClick={() => {
+                            let next = [...activeSims];
+                            if (m.id.startsWith('spda_')) next = next.filter(x => !x.startsWith('spda_'));
+                            if (m.id.startsWith('piso')) next = next.filter(x => !x.startsWith('piso'));
+                            setActiveSims([...next, m.id]);
+                            setShowBaseline(false);
+                          }} className="flex flex-col text-left p-1.5 rounded border bg-slate-800/50 border-slate-700 hover:bg-slate-800 hover:border-sky-500/50 transition-all">
+                            <span className="text-[10px] font-bold text-slate-400">{m.icon} {m.label}</span>
+                            <span className="text-[9px] text-slate-600">{m.desc}</span>
+                          </button>
+                        ))}
+                      </div>
+                    </details>
+                  )}
+
+                  {/* Se nenhuma sugestão (risco já tolerável) */}
+                  {suggestions.length === 0 && !displayed?.isTolerable && (
+                    <div className="grid grid-cols-2 gap-1.5">
+                      {SIM_MEASURES.filter(m => !activeSims.includes(m.id)).map(m => (
                         <button key={m.id} type="button" onClick={() => {
                           let next = [...activeSims];
                           if (m.id.startsWith('spda_')) next = next.filter(x => !x.startsWith('spda_'));
                           setActiveSims([...next, m.id]);
                           setShowBaseline(false);
-                        }} className={`flex flex-col text-left p-1.5 rounded border transition-all ${isSuggested ? 'bg-amber-950/20 border-amber-500/30 hover:bg-amber-900/30 hover:border-amber-400' : 'bg-slate-800/50 border-slate-700 hover:bg-slate-800 hover:border-sky-500/50'}`}>
-                          <div className="flex justify-between items-start w-full">
-                            <span className={`text-[10px] font-bold ${isSuggested ? 'text-amber-200' : 'text-slate-300'}`}>{m.icon} {m.label}</span>
-                            {isSuggested && <span className="text-[8px] bg-amber-500/20 text-amber-400 px-1 rounded font-bold">SUGERIDO</span>}
-                          </div>
-                          <span className="text-[9px] text-slate-500">{m.desc}</span>
+                        }} className="flex flex-col text-left p-1.5 rounded border bg-slate-800/50 border-slate-700 hover:bg-slate-800 hover:border-sky-500/50 transition-all">
+                          <span className="text-[10px] font-bold text-slate-400">{m.icon} {m.label}</span>
+                          <span className="text-[9px] text-slate-600">{m.desc}</span>
                         </button>
-                      );
-                    })}
-                  </div>
+                      ))}
+                    </div>
+                  )}
+
+                  {displayed?.isTolerable && suggestions.length === 0 && (
+                    <p className="text-[10px] text-emerald-400 text-center py-2">✅ Risco tolerável — proteção adequada!</p>
+                  )}
                 </div>
               )}
 
@@ -494,7 +649,7 @@ function App() {
       {/* COMPONENTE DE IMPRESSÃO (Oculto em tela, visível em media print) */}
       {lastInput && baseline && displayed && (
         <PrintReport
-          inputData={lastInput}
+          inputData={simulatedInput ?? lastInput}
           baseline={baseline}
           finalResult={displayed}
           appliedMeasures={appliedMeasuresData}
