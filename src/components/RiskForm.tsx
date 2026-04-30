@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import NgSelector from './NgSelector';
 import type { RiskInputData, StudyZone } from '../types/risk';
+import { ClipboardList } from 'lucide-react';
 import {
   CD_OPTIONS, CI_OPTIONS, CT_OPTIONS, CE_OPTIONS,
   PTA_OPTIONS, PB_OPTIONS, PSPD_OPTIONS,
@@ -47,6 +48,14 @@ function makeDefaultZone(id: string, name: string): StudyZone {
 }
 
 const DEFAULT_DATA: RiskInputData = {
+  projectInfo: {
+    projectName: '',
+    address: '',
+    responsibleTech: '',
+    artNumber: '',
+    analysisDate: new Date().toISOString().split('T')[0],
+    notes: '',
+  },
   structure: { length: 0, width: 0, height: 0, Cd: -1, rs: 1 },
   lineP: makeDefaultLine('energia'),
   lineT: makeDefaultLine('sinal'),
@@ -147,17 +156,35 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
       if (z.nz <= 0) return setErrorMsg(`Zona ${n}: Pessoas nz deve ser > 0.`);
       if (z.tz <= 0) return setErrorMsg(`Zona ${n}: Horas/ano tz deve ser > 0.`);
       if (z.LF < 0) return setErrorMsg(`Zona ${n}: selecione LF (Perda por Incêndio).`);
+      if (z.LO < 0) return setErrorMsg(`Zona ${n}: selecione LO (Perda por Falha de Sistemas).`);
       if (z.rt < 0) return setErrorMsg(`Zona ${n}: selecione o Tipo de Piso (rt).`);
       if (z.rp < 0) return setErrorMsg(`Zona ${n}: selecione a Proteção contra Incêndio (rp).`);
       if (z.rf < 0) return setErrorMsg(`Zona ${n}: selecione o Risco de Incêndio/Explosão (rf).`);
       if (z.hz < 0) return setErrorMsg(`Zona ${n}: selecione o Perigo Especial (hz).`);
       if (z.PTA < 0) return setErrorMsg(`Zona ${n}: selecione a Proteção contra Choque (PTA).`);
       if (z.PB < 0) return setErrorMsg(`Zona ${n}: selecione o Nível SPDA (PB).`);
+      if (z.PSPD < 0) return setErrorMsg(`Zona ${n}: selecione o DPS Coordenado (PSPD).`);
+      if (z.KS3 < 0) return setErrorMsg(`Zona ${n}: selecione a Fiação Interna (KS3).`);
+      if (z.UW_interna < 0) return setErrorMsg(`Zona ${n}: selecione a Tensão Suportável Interna (Uw).`);
     }
-    if (data.lineP.hasLine && (data.lineP.length <= 0 || data.lineP.Ci < 0 || data.lineP.Ce < 0 || data.lineP.Ct < 0))
-      return setErrorMsg('Preencha todos os parâmetros da Linha de Energia.');
-    if (data.lineT.hasLine && (data.lineT.length <= 0 || data.lineT.Ci < 0 || data.lineT.Ce < 0 || data.lineT.Ct < 0))
-      return setErrorMsg('Preencha todos os parâmetros da Linha de Sinal.');
+    if (data.lineP.hasLine) {
+      if (data.lineP.length <= 0 || data.lineP.Ci < 0 || data.lineP.Ce < 0 || data.lineP.Ct < 0)
+        return setErrorMsg('Preencha os parâmetros básicos (L, CI, CE, CT) da Linha de Energia.');
+      if (data.lineP.PTU < 0) return setErrorMsg('Selecione PTU da Linha de Energia.');
+      if (data.lineP.PEB < 0) return setErrorMsg('Selecione PEB da Linha de Energia.');
+      if (data.lineP.UW < 0) return setErrorMsg('Selecione UW da Linha de Energia.');
+      if (data.lineP.PSPD < 0) return setErrorMsg('Selecione PSPD da Linha de Energia.');
+      if (data.lineP.CLD < 0) return setErrorMsg('Selecione a Blindagem Condutores (CLD) da Linha de Energia.');
+    }
+    if (data.lineT.hasLine) {
+      if (data.lineT.length <= 0 || data.lineT.Ci < 0 || data.lineT.Ce < 0 || data.lineT.Ct < 0)
+        return setErrorMsg('Preencha os parâmetros básicos (L, CI, CE, CT) da Linha de Sinal.');
+      if (data.lineT.PTU < 0) return setErrorMsg('Selecione PTU da Linha de Sinal.');
+      if (data.lineT.PEB < 0) return setErrorMsg('Selecione PEB da Linha de Sinal.');
+      if (data.lineT.UW < 0) return setErrorMsg('Selecione UW da Linha de Sinal.');
+      if (data.lineT.PSPD < 0) return setErrorMsg('Selecione PSPD da Linha de Sinal.');
+      if (data.lineT.CLD < 0) return setErrorMsg('Selecione a Blindagem Condutores (CLD) da Linha de Sinal.');
+    }
     onCalculate(data);
   };
 
@@ -297,6 +324,54 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
         {activeTab === 'estrutura' && (
           <div className="space-y-5">
 
+            {/* Identificação do Projeto */}
+            <div>
+              <SectionTitle icon={ClipboardList} color="text-sky-400">Identificação do Projeto</SectionTitle>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="col-span-2">
+                  <Label>Nome da Estrutura / Projeto</Label>
+                  <input value={data.projectInfo.projectName}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, projectName: e.target.value } }))}
+                    placeholder="Ex: Hospital Municipal de São Paulo — Bloco B"
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500 placeholder-slate-600" />
+                </div>
+                <div className="col-span-2">
+                  <Label>Endereço Completo</Label>
+                  <input value={data.projectInfo.address}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, address: e.target.value } }))}
+                    placeholder="Rua, nº, Bairro, Cidade — UF, CEP"
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500 placeholder-slate-600" />
+                </div>
+                <div>
+                  <Label>Responsável Técnico</Label>
+                  <input value={data.projectInfo.responsibleTech}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, responsibleTech: e.target.value } }))}
+                    placeholder="Nome completo + CREA/CAU"
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500 placeholder-slate-600" />
+                </div>
+                <div>
+                  <Label>ART / RRT</Label>
+                  <input value={data.projectInfo.artNumber}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, artNumber: e.target.value } }))}
+                    placeholder="Número da ART ou RRT"
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500 placeholder-slate-600" />
+                </div>
+                <div>
+                  <Label>Data da Análise</Label>
+                  <input type="date" value={data.projectInfo.analysisDate}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, analysisDate: e.target.value } }))}
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500" />
+                </div>
+                <div>
+                  <Label>Observações</Label>
+                  <input value={data.projectInfo.notes}
+                    onChange={e => setData(p => ({ ...p, projectInfo: { ...p.projectInfo, notes: e.target.value } }))}
+                    placeholder="Opcional"
+                    className="w-full bg-slate-900 border border-slate-600 rounded-md px-2.5 py-1.5 text-xs text-white outline-none focus:ring-1 focus:ring-sky-500 placeholder-slate-600" />
+                </div>
+              </div>
+            </div>
+
             {/* Geometria */}
             <div>
               <SectionTitle icon={Building2} color="text-blue-400">Geometria da Estrutura</SectionTitle>
@@ -424,7 +499,12 @@ export default function RiskForm({ onCalculate }: { onCalculate: (data: RiskInpu
                   <div>
                     <p className="text-[9px] font-bold text-slate-500 uppercase mb-1">Perdas — Tab C.2</p>
                     <div className="grid grid-cols-1 gap-2">
-                      <div><Label>LT — Choque</Label><Sel name={`LT${zi}`} value={zone.LT} onChange={e => updateZone(zi,'LT',parseFloat(e.target.value))} options={LT_OPTIONS} /></div>
+                      <div>
+                        <Label>LT — Choque Tab C.2</Label>
+                        <div className="w-full bg-slate-900/50 border border-slate-700/50 text-slate-500 rounded-md px-2.5 py-1.5 text-xs select-none cursor-not-allowed">
+                          0.01 — Fixo para todas estruturas
+                        </div>
+                      </div>
                       <div><Label>LF — Incêndio</Label><Sel name={`LF${zi}`} value={zone.LF} onChange={e => updateZone(zi,'LF',parseFloat(e.target.value))} options={LF_OPTIONS} /></div>
                       <div><Label>LO — Falha Sistemas</Label><Sel name={`LO${zi}`} value={zone.LO} onChange={e => updateZone(zi,'LO',parseFloat(e.target.value))} options={LO_OPTIONS} /></div>
                     </div>

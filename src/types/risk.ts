@@ -3,6 +3,18 @@ import type { RS_Band, LineType } from '../lib/constants';
 export type ProjectProfile = 'residencial' | 'comercial' | 'hospital' | 'industria' | 'patrimonio' | 'custom';
 
 // ---------------------
+// Identificação do Projeto (para memorial de cálculo e relatório)
+// ---------------------
+export interface ProjectInfo {
+  projectName: string;      // Nome da estrutura / projeto
+  address: string;          // Endereço completo
+  responsibleTech: string;  // Nome do responsável técnico
+  artNumber: string;        // ART / RRT / TRT
+  analysisDate: string;     // Data da análise (YYYY-MM-DD)
+  notes: string;            // Observações adicionais
+}
+
+// ---------------------
 // Geometria da Estrutura (global)
 // ---------------------
 export interface StructureData {
@@ -97,6 +109,7 @@ export interface LossFactorsData {
 // Input completo — nova arquitetura multi-zona
 // ---------------------
 export interface RiskInputData {
+  projectInfo: ProjectInfo;  // Identificação do projeto (não afeta cálculo)
   structure: StructureData;
   lineP: LineData;
   lineT: LineData;

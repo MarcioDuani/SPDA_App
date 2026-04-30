@@ -98,7 +98,7 @@ export type CLD_CLI_Key =
   | 'interface_isolante';
 
 export const CLD_CLI_OPTIONS: { label: string; key: CLD_CLI_Key; cld: number; cli: number }[] = [
-  { label: 'Selecione o tipo de linha e proteção', key: 'aerea_nao_blindada', cld: -1, cli: -1 },
+  { label: 'Selecione o tipo de linha e proteção', key: '' as unknown as CLD_CLI_Key, cld: -1, cli: -1 },
   { label: 'Linha aérea não blindada — sem equipotencialização (CLD=1, CLI=1)', key: 'aerea_nao_blindada', cld: 1, cli: 1 },
   { label: 'Linha subterrânea não blindada — sem equipotencialização (CLD=1, CLI=1)', key: 'subterranea_nao_blindada', cld: 1, cli: 1 },
   { label: 'Linha de energia com neutro multiaterrado (CLD=1, CLI=0,2)', key: 'energia_neutro_multiaterrado', cld: 1, cli: 0.2 },
@@ -159,7 +159,7 @@ export const PLD_TABLE: Record<RS_Band, Record<number, number>> = {
 };
 
 export const RS_OPTIONS = [
-  { label: 'Selecione blindagem da linha (RS)', value: 'nao_blindada' as RS_Band },
+  { label: 'Selecione blindagem da linha (RS)', value: '' as unknown as RS_Band },
   { label: 'Não blindada / blindagem não aterrada (RS = n/a)', value: 'nao_blindada' as RS_Band },
   { label: 'Blindada: 5 Ω/km < RS ≤ 20 Ω/km', value: 'rs_5_20' as RS_Band },
   { label: 'Blindada: 1 Ω/km < RS ≤ 5 Ω/km', value: 'rs_1_5' as RS_Band },
@@ -215,6 +215,7 @@ export const LO_OPTIONS = [
   { label: 'LO = 0,1 — Risco de explosão', value: 0.1 },
   { label: 'LO = 0,01 — UTI / bloco cirúrgico de hospital', value: 0.01 },
   { label: 'LO = 0,001 — Outras partes de hospital', value: 0.001 },
+  { label: 'LO = 0 — Sem risco de morte por falha de sistemas (Comum)', value: 0 },
 ];
 
 // ---------------------

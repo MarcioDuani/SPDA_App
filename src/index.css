@@ -19,3 +19,45 @@
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
+
+@media print {
+  @page {
+    margin: 1.5cm;
+    size: A4 portrait;
+  }
+
+  body, #root, html {
+    background-color: white !important;
+    color: black !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* Oculta header e main originais */
+  header, main {
+    display: none !important;
+  }
+
+  /* Exibe e posiciona o relatório */
+  #print-report {
+    display: block !important;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+
+  /* Auxiliares de quebra de página */
+  .print-page-break {
+    page-break-before: always;
+  }
+  .print-page-break-avoid {
+    page-break-inside: avoid;
+  }
+
+  /* Força a impressão das cores de fundo (tabelas e bg) */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
